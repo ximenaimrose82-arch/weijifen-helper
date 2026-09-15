@@ -225,7 +225,9 @@ function updateHint() {
 /* ---------- 渲染 ---------- */
 function protectMath(md) {
   const store = [];
-  const out = md.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, (m) => {
+  // 除 $…$ / $$…$$ 外，还要保护 \[…\] 与 \(…\)：否则 marked 会把 \[ 当成转义字符吃掉反斜杠，
+  // 公式就只能以原始 LaTeX 文本显示（KaTeX 找不到分隔符，不渲染）。
+  const out = md.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)/g, (m) => {
     store.push(m);
     return `@@M${store.length - 1}@@`;
   });
