@@ -33,8 +33,9 @@ function setImage(file) {
     pendingImage = String(reader.result || '');
     imagePreview.src = pendingImage;
     imageName.textContent = file.name || '已粘贴图片';
-    imageStatus.textContent = '图片已准备好，确认后识别题目。';
+    imageStatus.textContent = '图片已准备好，正在识别题目…';
     imagePreviewWrap.classList.remove('hidden');
+    recognizeImage();   // 选好图就直接识别：旧版要用户再点一次「识别图片中的题目」，点了没反应时看不出问题在哪
   };
   reader.readAsDataURL(file);
 }
@@ -251,8 +252,19 @@ function render(md) {
 
 /* ---------- 解题 ---------- */
 async function solve() {
-  const text = qEl.value.trim();
-  if (!text) { qEl.focus(); return; }
+  let text = qEl.value.trim();
+  if (!text && pendingImage) {
+    // 挂了截图但还没识别：自动先识别再解答（旧版这里直接 return，用户看到的是"点了没反应"）
+    await recognizeImage();
+    text = qEl.value.trim();
+  }
+  if (!text) {
+    outSec.classList.remove('hidden');
+    outMeta.textContent = '还没开始';
+    outBody.innerHTML = '<p class="empty">请先输入题目文字，或粘贴、上传一张题目截图（挂了截图后会自动识别）。</p>';
+    qEl.focus();
+    return;
+  }
   goBtn.disabled = true;
   goBtn.textContent = '解答中…';
   outSec.classList.remove('hidden');
@@ -292,7 +304,7 @@ async function solve() {
 }
 
 async function recognizeImage() {
-  if (!pendingImage) return;
+  if (!pendingImage) return false;
   imageStatus.textContent = '正在识别截图中的题目…';
   $('#recognize').disabled = true;
   try {
@@ -306,8 +318,17 @@ async function recognizeImage() {
     qEl.value = cleanBookText(d.question || d.text || '');
     imageStatus.textContent = '识别完成，请检查公式和题号后再开始解答。';
     qEl.focus();
+    return true;
   } catch (e) {
     imageStatus.textContent = `识别失败：${e.message}。你仍可以手动粘贴文字。`;
+    // 失败也要在解答区留痕：图片状态那行小字在手机上很容易被忽略，用户只会觉得"点了没反应"
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = '没能从截图里认出题目：' + (e.message || '未知错误') + '。可以把题目文字直接粘贴到输入框，再点「开始解答」。';
+    outSec.classList.remove('hidden');
+    outMeta.textContent = '识别截图失败';
+    outBody.replaceChildren(p);
+    return false;
   } finally {
     $('#recognize').disabled = false;
   }
