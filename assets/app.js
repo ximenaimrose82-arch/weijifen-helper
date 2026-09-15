@@ -23,19 +23,43 @@ function cleanBookText(value) {
 }
 
 function setImage(file) {
-  if (!file || !file.type.startsWith('image/')) return;
-  if (file.size > 6 * 1024 * 1024) {
-    imageStatus.textContent = '图片太大，请先裁剪或压缩到 6MB 以内。';
+  if (!file || !file.type.startsWith('image/')) {
+    imageStatus.textContent = '这个文件不是图片，请换一张截图或照片。';
     return;
   }
   const reader = new FileReader();
   reader.onload = () => {
-    pendingImage = String(reader.result || '');
-    imagePreview.src = pendingImage;
-    imageName.textContent = file.name || '已粘贴图片';
-    imageStatus.textContent = '图片已准备好，正在识别题目…';
-    imagePreviewWrap.classList.remove('hidden');
-    recognizeImage();   // 选好图就直接识别：旧版要用户再点一次「识别图片中的题目」，点了没反应时看不出问题在哪
+    const img = new Image();
+    img.onload = () => {
+      // 先压缩再上传：手机原图 3–8MB，而腾讯云函数 URL 单次请求上限 6MB（base64 还要再涨 1/3），
+      // 实测 4.98MB 的原图会被平台直接打回 400 RequestTooLarge —— 必须在浏览器端压。
+      const MAXSIDE = 1600;
+      const scale = Math.min(1, MAXSIDE / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);   // 透明 PNG 转 JPEG 会糊成黑底，先铺白
+      ctx.drawImage(img, 0, 0, w, h);
+      let out = cv.toDataURL('image/jpeg', 0.85);
+      if (out.length > 4.6 * 1024 * 1024) out = cv.toDataURL('image/jpeg', 0.6);   // 极少数还超标就再压一档
+      pendingImage = out;
+      const bytes = Math.round((out.length - out.indexOf(',') - 1) * 3 / 4);
+      imagePreview.src = out;
+      imageName.textContent = (file.name || '已粘贴图片') + ' · ' + w + '×' + h + ' · ' + Math.max(1, Math.round(bytes / 1024)) + 'KB';
+      imagePreviewWrap.classList.remove('hidden');
+      if (bytes > 4.2 * 1024 * 1024) {
+        imageStatus.textContent = '这张图压完还是偏大，识别可能失败：建议只框住你要解的那道题再截一次。';
+        return;
+      }
+      imageStatus.textContent = '图片已压缩，正在识别题目…';
+      recognizeImage();   // 选好图就直接识别：旧版要用户再点一次「识别图片中的题目」，点了没反应时看不出问题在哪
+    };
+    img.onerror = () => {
+      imageStatus.textContent = '这张图片打不开（可能是 HEIC 等格式），请改用截图（PNG/JPEG）。';
+    };
+    img.src = String(reader.result || '');
   };
   reader.readAsDataURL(file);
 }
