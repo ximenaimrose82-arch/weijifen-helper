@@ -1,6 +1,6 @@
 /* 微积分助手 · 前端逻辑
    后端地址：本地开发用 127.0.0.1；上线后改成腾讯云 SCF 的函数地址（key 只在服务端） */
-window.API_URL = "https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/";
+window.API_URL = "https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/solve";
 
 const $ = (s) => document.querySelector(s);
 const chSel = $('#chSel'), secSel = $('#secSel'), qEl = $('#q'), goBtn = $('#go'),
