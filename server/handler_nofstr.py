@@ -89,6 +89,28 @@ def call_ds(messages):
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.loads(r.read().decode("utf-8"))
 
+def extract_image(image_data_url):
+    if not isinstance(image_data_url, str) or not image_data_url.startswith("data:image/") or len(image_data_url) > 8 * 1024 * 1024:
+        return {"ok": False, "error": "图片格式不支持或文件过大（上限 6MB）"}
+    prompt = ("请识别这张微积分教材截图中的题目，只返回可直接粘贴到题目输入框的纯文本。"
+              "保留题号、小问、函数、上下标、根号、分式和积分等数学信息；"
+              "不要解题，不要添加解释。如果图片中有多道题，请按原顺序分行列出。")
+    msgs = [{"role": "system", "content": "你是严谨的数学题目 OCR 助手。"},
+            {"role": "user", "content": [{"type": "text", "text": prompt},
+              {"type": "image_url", "image_url": {"url": image_data_url}}]}]
+    try:
+        r = call_ds(msgs)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "ignore")[:200]
+        return {"ok": False, "error": "图片识别接口报错 " + str(e.code) + "：" + detail}
+    except Exception as e:
+        return {"ok": False, "error": "图片识别失败：" + str(e)}
+    answer = (r.get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
+    if not answer:
+        return {"ok": False, "error": "没有识别出题目，请换一张清晰截图"}
+    return {"ok": True, "question": answer,
+            "meta": {"model": r.get("model", CFG["model"]), "mode": "extract"}}
+
 def calc_cost(usage):
     p = {"input_miss": 0.22, "input_hit": 0.007, "output": 0.66}
     hit = usage.get("prompt_cache_hit_tokens", 0)
@@ -137,6 +159,8 @@ def main_handler(event, context):
     question = str(data.get("question") or "").strip()
     section = str(data.get("section") or "").strip()
     page = data.get("page")
+    if str(data.get("mode") or "") == "extract" and data.get("image"):
+        return _resp(200, extract_image(data.get("image")))
     if not question:
         return _resp(400, {"error": "题目不能为空"})
 

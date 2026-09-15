@@ -24,8 +24,22 @@
       <select id="chSel" aria-label="选择章"></select>
       <select id="secSel" aria-label="选择节" disabled></select>
     </div>
-    <textarea id="q" placeholder="把题目粘贴到这里（可以直接写 x^2-3x，也可以写 LaTeX）"></textarea>
-    <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。</div>
+    <textarea id="q" placeholder="把电子书题目粘贴到这里；也可以粘贴截图或上传图片"></textarea>
+    <div class="input-tools">
+      <label class="upload-chip" for="imageInput">📷 识别截图</label>
+      <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <span id="imageName" class="image-name"></span>
+      <button id="cleanText" class="chip" type="button">整理复制内容</button>
+    </div>
+    <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+      <img id="imagePreview" alt="待识别的题目截图">
+      <div>
+        <p id="imageStatus" class="image-status">图片已准备好，点击“识别截图”开始。</p>
+        <button id="recognize" class="chip" type="button">识别图片中的题目</button>
+        <button id="removeImage" class="chip" type="button">移除图片</button>
+      </div>
+    </div>
+    <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴电子书截图。</div>
     <div class="row between">
       <div class="chips" id="examples"></div>
       <button id="go" class="primary">开始解答</button>

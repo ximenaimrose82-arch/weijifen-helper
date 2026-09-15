@@ -36,6 +36,13 @@ textarea{
   border-radius:11px; background:#fff; resize:vertical; line-height:1.7;
 }
 textarea:focus,select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.input-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.upload-chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.upload-chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.image-name{color:var(--muted);font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.image-preview-wrap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#fbf8f4}
+.image-preview{display:block;max-width:180px;max-height:120px;border-radius:6px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.image-status{margin:0 0 7px;color:var(--muted);font-size:12.5px}
 button{border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 14px; cursor:pointer; transition:.15s}
 button:hover{border-color:var(--accent); color:var(--accent-ink)}
 button.primary{background:var(--accent); border-color:var(--accent); color:#fff; padding:9px 22px; letter-spacing:.08em}

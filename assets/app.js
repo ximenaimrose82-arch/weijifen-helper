@@ -5,7 +5,39 @@ window.API_URL = "https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/solv
 const $ = (s) => document.querySelector(s);
 const chSel = $('#chSel'), secSel = $('#secSel'), qEl = $('#q'), goBtn = $('#go'),
       outSec = $('#out'), outBody = $('#outBody'), outMeta = $('#outMeta'),
-      histList = $('#histList'), histEmpty = $('#histEmpty'), ctxHint = $('#ctxHint');
+      histList = $('#histList'), histEmpty = $('#histEmpty'), ctxHint = $('#ctxHint'),
+      imageInput = $('#imageInput'), imagePreviewWrap = $('#imagePreviewWrap'),
+      imagePreview = $('#imagePreview'), imageStatus = $('#imageStatus'), imageName = $('#imageName');
+
+let pendingImage = '';
+
+function cleanBookText(value) {
+  return String(value || '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u00ad\u200b]/g, '')
+    .replace(/([A-Za-z])[-\u2010\u2011]\n([A-Za-z])/g, '$1$2')
+    .replace(/(?<!\n)\n(?!\n)/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function setImage(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  if (file.size > 6 * 1024 * 1024) {
+    imageStatus.textContent = '图片太大，请先裁剪或压缩到 6MB 以内。';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingImage = String(reader.result || '');
+    imagePreview.src = pendingImage;
+    imageName.textContent = file.name || '已粘贴图片';
+    imageStatus.textContent = '图片已准备好，确认后识别题目。';
+    imagePreviewWrap.classList.remove('hidden');
+  };
+  reader.readAsDataURL(file);
+}
 
 const EXAMPLES = [
   { label: '∫ x·eˣ dx', q: '求不定积分：∫ x·e^x dx', ch: '8', sec: '8.2' },
@@ -257,6 +289,28 @@ async function solve() {
   outSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+async function recognizeImage() {
+  if (!pendingImage) return;
+  imageStatus.textContent = '正在识别截图中的题目…';
+  $('#recognize').disabled = true;
+  try {
+    const r = await fetch(window.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: pendingImage, mode: 'extract', section: secNo(), page: secPage() })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    qEl.value = cleanBookText(d.question || d.text || '');
+    imageStatus.textContent = '识别完成，请检查公式和题号后再开始解答。';
+    qEl.focus();
+  } catch (e) {
+    imageStatus.textContent = `识别失败：${e.message}。你仍可以手动粘贴文字。`;
+  } finally {
+    $('#recognize').disabled = false;
+  }
+}
+
 /* 自查链接：把题目里的中文提示语和 LaTeX 粗处理成能灌进搜索框的算式 */
 function plainMath(s) {
   let t = s.replace(/[，。；：、？！,]/g, ' ')
@@ -312,6 +366,17 @@ histList.addEventListener('click', (e) => {
 chSel.addEventListener('change', () => fillSections(chSel.value));
 secSel.addEventListener('change', updateHint);
 goBtn.addEventListener('click', solve);
+$('#cleanText').addEventListener('click', () => { qEl.value = cleanBookText(qEl.value); qEl.focus(); });
+imageInput.addEventListener('change', () => setImage(imageInput.files && imageInput.files[0]));
+$('#recognize').addEventListener('click', recognizeImage);
+$('#removeImage').addEventListener('click', () => {
+  pendingImage = ''; imageInput.value = ''; imagePreview.src = ''; imageName.textContent = '';
+  imagePreviewWrap.classList.add('hidden'); imageStatus.textContent = '';
+});
+qEl.addEventListener('paste', (e) => {
+  const item = Array.from(e.clipboardData?.items || []).find(x => x.type.startsWith('image/'));
+  if (item) { e.preventDefault(); setImage(item.getAsFile()); }
+});
 qEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) solve(); });
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(outBody.innerText); $('#copy').textContent = '已复制'; }
