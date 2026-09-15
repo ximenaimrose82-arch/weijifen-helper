@@ -1,0 +1,13 @@
+{
+  "model": "deepseek-v4-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "low",
+  "max_tokens": 8000,
+  "temperature": 0.3,
+  "top_k_chunks": 4,
+  "per_ip_per_day": 30,
+  "daily_budget_cny": 5.0,
+  "price_usd_per_mtok": { "input_miss": 0.22, "input_hit": 0.007, "output": 0.66 },
+  "usd_to_cny": 7.2,
+  "max_question_chars": 2000
+}

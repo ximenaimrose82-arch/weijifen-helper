@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微积分助手 · Thomas 14e</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>微积分助手</h1>
+    <p class="sub">Thomas' Calculus 14e（SI Units）· 中文分步讲解</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner">已上线。解答由 AI 生成并<b>检索教材对应章节原文</b>作参考，可能有错，请务必自己核对。教材原文只存在服务端，不会下发到浏览器。</div>
+
+  <section class="card">
+    <div class="row">
+      <select id="chSel" aria-label="选择章"></select>
+      <select id="secSel" aria-label="选择节" disabled></select>
+    </div>
+    <textarea id="q" placeholder="把题目粘贴到这里（可以直接写 x^2-3x，也可以写 LaTeX）"></textarea>
+    <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。</div>
+    <div class="row between">
+      <div class="chips" id="examples"></div>
+      <button id="go" class="primary">开始解答</button>
+    </div>
+  </section>
+
+  <section id="out" class="card hidden">
+    <div class="result-head">
+      <span class="meta" id="outMeta"></span>
+      <span class="chips">
+        <button id="copy" class="chip">复制</button>
+        <button id="clear" class="chip">清空</button>
+      </span>
+    </div>
+    <div id="outBody" class="md"></div>
+    <div class="check">
+      别全信 AI —— 自己核对一下：
+      <a id="ms" href="https://mathsolver.microsoft.com/zh" target="_blank" rel="noopener">微软数学</a>
+      ·
+      <a id="wa" href="https://www.wolframalpha.com/" target="_blank" rel="noopener">WolframAlpha</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>历史记录</h2>
+    <ul id="histList" class="hist-list"></ul>
+    <div id="histEmpty" class="empty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  解答由 AI 生成，可能有错，请务必自己核对。<br>
+  教材章节索引仅收录目录标题（章节号 / 标题），不含任何教材题目或解答内容。
+</footer>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="vendor/marked.umd.js"></script>
+<script src="data/toc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

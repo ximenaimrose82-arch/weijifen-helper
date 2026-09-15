@@ -1,0 +1,75 @@
+:root{
+  --paper:#f7f4ee; --card:#fffdf9; --ink:#21242a; --muted:#6d7178;
+  --line:#e4ded3; --accent:#b23a30; --accent-soft:#f6e9e6; --accent-ink:#8d2b23;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px; margin:0 auto; padding:0 18px}
+.top{border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fffdf9,#f7f4ee); padding:22px 0 16px}
+.top h1{margin:0; font-family:"Songti SC","SimSun",Georgia,serif; font-size:24px; letter-spacing:.06em; font-weight:600}
+.top .sub{margin:6px 0 0; color:var(--muted); font-size:13px; letter-spacing:.02em}
+main{padding:20px 0 40px}
+.banner{
+  background:var(--accent-soft); border:1px solid #eccfc9; color:var(--accent-ink);
+  border-radius:10px; padding:9px 13px; font-size:13px; margin-bottom:16px;
+}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 18px; margin-bottom:16px; box-shadow:0 1px 2px rgba(40,30,20,.03);
+}
+.card h2{margin:0 0 10px; font-size:15px; font-family:"Songti SC","SimSun",Georgia,serif; letter-spacing:.05em}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.row.between{justify-content:space-between; margin-top:12px}
+select,textarea,button{font:inherit; color:inherit}
+select{
+  flex:1 1 200px; min-width:150px; padding:8px 10px; border:1px solid var(--line);
+  border-radius:9px; background:#fff; appearance:none;
+}
+textarea{
+  width:100%; min-height:110px; margin-top:12px; padding:12px 13px; border:1px solid var(--line);
+  border-radius:11px; background:#fff; resize:vertical; line-height:1.7;
+}
+textarea:focus,select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+button{border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 14px; cursor:pointer; transition:.15s}
+button:hover{border-color:var(--accent); color:var(--accent-ink)}
+button.primary{background:var(--accent); border-color:var(--accent); color:#fff; padding:9px 22px; letter-spacing:.08em}
+button.primary:hover{background:var(--accent-ink); color:#fff}
+button.primary:disabled{opacity:.55; cursor:default}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{font-size:13px; padding:5px 11px; border-radius:999px; background:#faf7f1}
+.hint{margin-top:8px; font-size:12.5px; color:var(--muted)}
+.result-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px dashed var(--line); margin-bottom:12px}
+.meta{font-size:12.5px; color:var(--muted)}
+.md h3{font-family:"Songti SC","SimSun",Georgia,serif; font-size:15.5px; margin:18px 0 8px; letter-spacing:.05em}
+.md h3:first-child{margin-top:0}
+.md p{margin:8px 0}
+.md ol,.md ul{margin:8px 0; padding-left:22px}
+.md li{margin:4px 0}
+.md blockquote{margin:12px 0; padding:7px 13px; border-left:3px solid var(--accent); background:#fbf8f4; color:#4b4f56; font-size:13.5px}
+.md code{background:#f2eee6; padding:1px 5px; border-radius:5px; font-size:13px}
+.md strong{color:var(--accent-ink)}
+.md hr{border:0; border-top:1px dashed var(--line); margin:16px 0}
+.check{margin-top:16px; padding-top:12px; border-top:1px dashed var(--line); font-size:13px; color:var(--muted)}
+.check a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent)}
+.hist-list{list-style:none; margin:0; padding:0}
+.hist-list li{padding:7px 0; border-bottom:1px dotted var(--line); font-size:13.5px; display:flex; gap:10px; cursor:pointer}
+.hist-list li:last-child{border-bottom:0}
+.hist-list .t{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.hist-list .s{color:var(--muted); font-size:12px}
+.empty{color:var(--muted); font-size:13px}
+.hidden{display:none}
+.foot{color:var(--muted); font-size:12px; padding-bottom:30px; line-height:1.8}
+.katex{font-size:1.03em}
+.katex-display{overflow-x:auto; overflow-y:hidden; padding:2px 0}
+@media (max-width:520px){
+  .top h1{font-size:21px}
+  .card{padding:14px}
+  button.primary{width:100%}
+  .row.between{align-items:stretch}
+}
