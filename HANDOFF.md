@@ -9,7 +9,7 @@
 - 不需要登录、不需要谷歌账号
 - 解答要结合教材（Thomas' Calculus 14e SI Units 版）的章节和页码
 
-## 当前状态（重要）
+## 当前状态（2026-09-15 晚，已实测核对）
 
 **已经跑通的部分：**
 - ✅ 前端页面（`index.html` + `assets/` + `data/` + `vendor/`）完整可用
@@ -17,15 +17,16 @@
 - ✅ 腾讯云 SCF 函数已部署，`POST /solve` 接口正常返回分步解答（实测 ¥0.017/题）
 - ✅ 教材章节索引（17 章 / 119 小节，带页码）已从用户提供的 PDF 提取
 - ✅ 教材原文（第 1–3 章，95 个页面块，249KB）已抽取并存入 `server/sections.json`
+- ✅ **前端已上线**：GitHub Pages `https://ximenaimrose82-arch.github.io/weijifen-helper/`（浏览器直接打开，不再触发下载；SCF 函数 URL 的强制下载问题被 Pages 绕开了）
+- ✅ 端到端实测通过：选 §2.2 → 贴题 → 返回带教材页码引用的中文分步解答，KaTeX 公式正常渲染
 
-**还没解决的问题（这就是你要接手干的活）：**
+**⚠️ 需要知道的两个坑（都踩过）：**
+1. **截图识题功能前后端不同步**：前端 `/index.html` 有「识别图片中的题目」入口，但线上 SCF 还是旧版 handler（没有 `extract_image`）。要把 `DEPLOY_EMBEDDED.zip` 重新上传到 SCF 才会生效。
+2. **公开仓库 = 网站根目录**：任何 tracked 文件全世界都能直接下载（`sections.json` 曾被公开）。因此 `server/sections.json`、`DEPLOY*.zip`、`__pycache__/` 已从 git 历史清除并写入 `.gitignore`，**本地文件仍在，但绝不能再 commit**。
 
-1. **前端页面无法在浏览器正常打开** —— 这是核心卡点。
-   - 根因：腾讯云 SCF 函数 URL 和 COS 默认域名都会自动加 `Content-Disposition: attachment` 响应头，导致浏览器**下载**文件而不是**显示**网页。
-   - 已验证：`curl` 能拿到正确的 HTML/JS/CSS（HTTP 200，内容对），但浏览器会弹下载对话框。
-   - 这是腾讯云平台行为，代码里改不了，需要换部署方案（见下方"待办任务"）。
+**历史遗留（需人工决定）：**
+- force push 之前的老提交对象在 GitHub 服务端仍在（旧 SHA 的 raw 直链目前仍能下载 `sections.json`）。彻底清除要联系 GitHub Support 申请 purge，或把仓库转 private。
 
-2. 前端 `assets/app.js` 里的 `window.API_URL` 已指向 SCF 函数 URL（`https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/`），这个是对的。
 
 ## 文件结构
 
@@ -73,35 +74,21 @@ D:\WYH\微积分助手\
 
 ## 待办任务（给接手者）
 
-### 任务 1（最高优先）：解决前端部署问题
+### 任务 1：把 SCF 换上新版部署包（唯一必做的收尾）
+- 新包已生成：`DEPLOY_EMBEDDED.zip`（含带 `extract_image` 的 `index.py` + `sections.json`）
+- 重新构建：`python build_embedded_v2.py`（已改成用脚本自身目录，换副本也能正确打包）
+- 上传路径：腾讯云 → 函数计算 SCF → `calc-helper-cn`（广州，Python 3.9，事件函数，入口 `index.main_handler`）→ 上传 ZIP → 部署
+- 验证：`POST /solve`，body `{"image":"data:image/png;base64,...","mode":"extract","section":"2.2","page":105}`，应返回 `{"ok":true,"question":"..."}`
+- 回滚：重新上传旧版 ZIP 即可（旧版 handler 没有 `extract_image`，其余逻辑一致）
 
-目标是让同学手机能打开页面。可选方案（按推荐顺序）：
+### 任务 2：真机（手机）验证
+桌面浏览器已实测通过，手机端还需确认：页面能打开、KaTeX 字体加载正常、选章节后贴题能返回解答。
 
-**方案 A：换个不强制下载的静态托管**
-- 例如：GitHub Pages（国内慢但能用）、Cloudflare Pages（国内不稳定）、或任何不自动加 `Content-Disposition: attachment` 的静态托管
-- 前端文件已打包成 `前端部署.zip`，解压即可部署
-- 注意：`assets/app.js` 里的 API_URL 已经指对了 SCF 地址，部署后不用改
+### 任务 3（可选，看用户要不要）：加固前端缓存
+`index.html` 引用 `assets/app.js` 没带版本号，GitHub Pages 给静态资源的 `Cache-Control` 较长，改版后老访客可能拿到旧 JS。参照「贸大新生指南」的做法加 `?v=版本号`。
 
-**方案 B：改用腾讯云 CDN + 自定义域名**
-- 用户有备案域名的话，COS 绑自定义域名 + CDN 可以绕过默认域名的强制下载
-- 这个要用户提供域名，比较麻烦
-
-**方案 C：重新考虑 SCF Web 函数**
-- Web 函数（不是事件函数）自己起 HTTP 服务器，可以完全控制响应头，理论上能正常显示 HTML
-- 之前试过但被 `scf_bootstrap` 的行尾格式坑了（Windows CRLF vs Unix LF），后来干脆换成了事件函数
-- 如果要走这条路，注意：Web 函数的 `scf_bootstrap` 必须是 Unix 换行符（LF），且是纯 bash 脚本
-
-### 任务 2（次要）：根路径 `/` 重定向
-
-如果继续用 SCF 内嵌方案，根路径 `/` 会触发下载，但 `/index.html` 正常。可以在 handler 里把 `/` 重定向到 `/index.html`（或者干脆让同学直接访问 `/index.html`）。
-
-### 任务 3（可选）：验证完整链路
-
-部署好前端后，真机验证：
-1. 手机打开前端页面
-2. 选章节（如第 2 章 2.2 节）
-3. 贴题目「求极限 lim(x→0) sin(3x)/x」
-4. 点解答，确认返回分步解答 + 公式正常渲染 + 引用教材页码
+### 任务 4（可选，用户决定）：清除 GitHub 上的老对象
+见上面「历史遗留」。
 
 ## 重要约束（必须遵守）
 
@@ -113,11 +100,15 @@ D:\WYH\微积分助手\
 
 ## 已踩过的坑（避免重蹈覆辙）
 
+0. **公式不渲染（2026-09-15 修）**：后端返回的公式是 `\[...\]` / `\(...\)` 风格，而 `protectMath()` 原本只保护 `$...$`/`$$...$$`，marked 会把 `\[` 当转义字符吃掉反斜杠，KaTeX 找不到分隔符 → 解答里显示原始 LaTeX。已在 `protectMath` 的正则里补上 `\[...\]` 与 `\(...\)`（修前 0 个 KaTeX 节点，修后 41 个）。
 1. **SCF 事件函数 vs Web 函数**：事件函数简单（不需要 bootstrap），但函数 URL 会强制下载 HTML；Web 函数能控制响应头，但需要正确的 `scf_bootstrap`（Unix 换行符）。
 2. **deepseek-v4-flash 默认开思考模式**：`reasoning_tokens` 会吃掉 `max_tokens` 预算，导致返回空内容。要么 `thinking: disabled`，要么 `max_tokens >= 8000`。
 3. **腾讯云 COS 2024 年后新桶**：默认域名不能直接在浏览器预览文件（会强制下载）。要绑定自定义域名。
 4. **Windows 打包 zip 的行尾问题**：给 SCF 的 `scf_bootstrap` 脚本必须是 Unix LF 换行符，否则报 `exec format error`。
 5. **Cloud Studio 编辑器有缓存**：上传新 ZIP 后要点「部署」，如果提示"工作区与已部署不一致"，点「确认」加载已部署版本。
+6. **项目有两份副本**：`D:\WYH\微积分助手`（旧，git 停在 `09aacee`）与 `C:\Users\wk751\Documents\ChatGPT\20260913\weijifen-helper`（新，接了 GitHub 远程）。**以 Documents 那份为准**；在 D 盘那份上改会推到旧代码。构建脚本 `build_embedded_v2.py` 原来硬编码 D 盘路径，已改成脚本自身目录。
+7. **GitHub Pages 的 CDN 缓存**：force push 或改版后，用 `?v=时间戳` 之类查询参数才能立刻判断新旧（否则会看到 `Cache-Control` 命中缓存的旧文件，误判成"没生效"）。
+8. **force push 不会立刻删掉老对象**：旧 SHA 的 raw 直链在 GitHub 上仍可下载，除非联系 Support purge 或把仓库转 private。
 
 ## 成本信息
 
