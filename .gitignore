@@ -1,0 +1,12 @@
+# ── 教材原文 / 部署构建产物：只留在本机与服务端，绝不进公开仓库 ──
+# （公开仓库 = GitHub Pages 网站根目录，任何 tracked 文件全世界都能直接下载）
+server/sections.json
+server/state.json
+DEPLOY.zip
+DEPLOY_EMBEDDED.zip
+前端部署.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
