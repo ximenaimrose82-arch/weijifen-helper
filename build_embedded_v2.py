@@ -1,17 +1,18 @@
 import os, zipfile, py_compile, shutil, base64, json
 
-handler_path = r"D:\WYH\微积分助手\server\handler_nofstr.py"
+ROOT = os.path.dirname(os.path.abspath(__file__))   # 构建脚本所在目录＝项目根（原版硬编码 D:\WYH\微积分助手，换个副本就会读到旧 handler）
+handler_path = os.path.join(ROOT, "server", "handler_nofstr.py")
 handler = open(handler_path, encoding="utf-8").read()
 
 # 编码前端文件
 frontend_files = {}
-for root, dirs, fnames in os.walk(r"D:\WYH\微积分助手"):
+for root, dirs, fnames in os.walk(ROOT):
     for f in fnames:
         full = os.path.join(root, f)
-        rel = os.path.relpath(full, r"D:\WYH\微积分助手").replace(os.sep, "/")
-        if rel.startswith("server/") or rel.startswith("_") or rel.startswith("DEP") or rel.startswith("pack") or "node_modules" in rel:
+        rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+        if rel.startswith("server/") or rel.startswith("_") or rel.startswith("DEP") or rel.startswith("pack") or "node_modules" in rel or rel.startswith(".git/"):
             continue
-        if rel in ("前端部署.zip", "啟動.cmd", "打包_deploy.cmd", "build_embedded.py"):
+        if rel in ("前端部署.zip", "啟動.cmd", "启动.cmd", "打包_deploy.cmd", "build_embedded.py", "HANDOFF.md", ".gitignore"):
             continue
         try:
             with open(full, "rb") as fp:
@@ -92,7 +93,7 @@ def _resp_serve(status, hdrs, body):
 modified_handler = "\n".join(new_lines)
 full_code = serve_func + "\n" + modified_handler
 
-os.chdir(r"D:\WYH\微积分助手")
+os.chdir(ROOT)
 with open("index.py", "w", encoding="utf-8") as f:
     f.write(full_code)
 py_compile.compile("index.py", dfile="index.py")
