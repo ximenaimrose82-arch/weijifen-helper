@@ -24,8 +24,9 @@
 1. **截图识题功能前后端不同步**：前端 `/index.html` 有「识别图片中的题目」入口，但线上 SCF 还是旧版 handler（没有 `extract_image`）。要把 `DEPLOY_EMBEDDED.zip` 重新上传到 SCF 才会生效。
 2. **公开仓库 = 网站根目录**：任何 tracked 文件全世界都能直接下载（`sections.json` 曾被公开）。因此 `server/sections.json`、`DEPLOY*.zip`、`__pycache__/` 已从 git 历史清除并写入 `.gitignore`，**本地文件仍在，但绝不能再 commit**。
 
-**历史遗留（需人工决定）：**
-- force push 之前的老提交对象在 GitHub 服务端仍在（旧 SHA 的 raw 直链目前仍能下载 `sections.json`）。彻底清除要联系 GitHub Support 申请 purge，或把仓库转 private。
+**历史遗留（2026-09-15 已处理）：**
+- 原仓库 `weijifen-helper`（公开，含教材原文历史）已**改名 `weijifen-helper-archive` 并转私有**；公开端新建同名仓库 `weijifen-helper` 只含干净历史（教材原文、部署包、`__pycache__` 已从所有提交中移除）。
+- 所以：**公开仓库 `weijifen-helper` ≠ 有后端源码的那份**。想找后端源码/旧历史 → 私有仓库 `weijifen-helper-archive`；本地则以 `C:\Users\wk751\Documents\ChatGPT\20260913\weijifen-helper` 为准。
 
 
 ## 文件结构
@@ -56,7 +57,7 @@ D:\WYH\微积分助手\
 ## 架构与关键决策
 
 **后端（已部署，别动）：**
-- 腾讯云 SCF，函数名 `calc-helper-cn`，地域广州，Python 3.9，**事件函数**（不是 Web 函数）
+- 腾讯云 SCF，函数名 **`wwwwww`**（广州，Python 3.9，**事件函数**，不是 Web 函数）——⚠️ 早期版本的本文件写成 `calc-helper-cn`，是错的：账号 APPID 1476579079 下广州只有 `wwwwww` 和 `uibe-ai-proxy-cn` 两个函数，本项目是前者（环境变量 `DEEPSEEK_API_KEY` + `MODEL` 可验明正身）。函数 URL 固定为 `https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/`
 - 执行方法 `index.main_handler`，函数 URL `https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/`
 - 环境变量：`DEEPSEEK_API_KEY`（已配）、`MODEL=deepseek-v4-flash`
 - 执行超时 30 秒
@@ -74,12 +75,14 @@ D:\WYH\微积分助手\
 
 ## 待办任务（给接手者）
 
-### 任务 1：把 SCF 换上新版部署包（唯一必做的收尾）
+### 任务 1：把 SCF 换上新版部署包 —— ✅ 已于 2026-09-15 完成（以下为复现步骤）
 - 新包已生成：`DEPLOY_EMBEDDED.zip`（含带 `extract_image` 的 `index.py` + `sections.json`）
 - 重新构建：`python build_embedded_v2.py`（已改成用脚本自身目录，换副本也能正确打包）
-- 上传路径：腾讯云 → 函数计算 SCF → `calc-helper-cn`（广州，Python 3.9，事件函数，入口 `index.main_handler`）→ 上传 ZIP → 部署
-- 验证：`POST /solve`，body `{"image":"data:image/png;base64,...","mode":"extract","section":"2.2","page":105}`，应返回 `{"ok":true,"question":"..."}`
-- 回滚：重新上传旧版 ZIP 即可（旧版 handler 没有 `extract_image`，其余逻辑一致）
+- 上传路径（2026-09-15 实测走通）：腾讯云控制台 → 函数服务 → **广州** → 函数 `wwwwww` → 详细信息 → 「函数管理」→「函数代码」→ 「提交方法」下拉选 **本地上传zip包** → 选 ZIP → 点「上传」（按钮会变成「重新上传」，并出现「部署」）→ 点「部署」→ 等页面刷新
+- 验证：`POST /solve`，body `{"image":"data:image/png;base64,...","mode":"extract","section":"2.2","page":105}`，应返回 `{"ok":true,"question":"..."}`；再补一次普通文字解题确认没回归
+- 环境变量（`函数配置` → `环境配置` → `环境变量`）：`DEEPSEEK_API_KEY`、`MODEL`（当前 `deepseek-v4-flash`，实测支持图片输入；`deepseek-v4-pro` 会因思考模式吃掉 max_tokens 返回空）
+- 回滚：重新上传旧版 ZIP 即可（旧版 handler 没有 `extract_image`，其余逻辑一致；旧包备份见下方"备份"）
+- 备份：旧版部署包与改造前的完整 git 仓库在 `C:\Users\wk751\AppData\Local\Temp\weijifen-backup-20260915\`
 
 ### 任务 2：真机（手机）验证
 桌面浏览器已实测通过，手机端还需确认：页面能打开、KaTeX 字体加载正常、选章节后贴题能返回解答。
