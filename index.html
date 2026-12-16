@@ -1,19 +1,174 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f172a"><meta name="description" content="从初学者到数学专业：微积分公式库、分步讲解、函数图像、错题本与复习计划。"><title>微积分助手 · 从入门到数学分析</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css?v=20261217b"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1226"><meta name="description" content="通用微积分助手：初学者概念互动、公式库、贴题解答、函数图像、步骤训练、计算器、练习闯关、错题本与复习计划，不绑定某一本教材。">
+<title>微积分助手 · 从入门到数学分析</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261217c">
+<link rel="stylesheet" href="assets/portal.css?v=20261217c"></head>
 <body>
-<header class="top"><div class="wrap top-in"><div><h1>微积分助手</h1><p class="sub">从入门到数学分析 · 不绑定某一本教材</p></div><nav class="nav" aria-label="主导航"><a href="#solve">解题</a><a href="#formulas">公式</a><a href="#graph">图像</a><a href="#steps">步骤</a><a href="#mistakes">错题</a><a href="#history">历史</a></nav><button id="themeBtn" class="chip" type="button">◐ 主题</button></div></header>
+<header class="top"><div class="wrap top-in">
+<button class="brand" data-go="home" type="button" aria-label="回到主页"><span class="brand-mark">∫</span><span><strong>微积分助手</strong><small>从入门到数学分析 · 不绑定教材</small></span></button>
+<nav class="nav" aria-label="主导航">
+<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">初学者</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="graph" type="button">图像</button><button data-go="practice" type="button">练习</button><button data-go="mistakes" type="button">错题</button>
+</nav>
+<button id="themeBtn" class="chip" type="button">◐ 主题</button>
+</div></header>
+
 <main class="wrap">
-<section class="hero"><div><p class="eyebrow">CALCULUS · ANALYSIS · APPLICATIONS</p><h2>查公式、看图像、拆步骤、记错题，一处完成。</h2><p>初学者从概念与例题进入，本科生按专题复习，数学专业可深入级数、多元微积分与微分方程。公式标注适用条件，重要结果建议回代检验。</p><div class="level-row"><button class="level-btn active" data-level="all" type="button">全部层级</button><button class="level-btn" data-level="入门" type="button">入门</button><button class="level-btn" data-level="进阶" type="button">进阶</button><button class="level-btn" data-level="专业" type="button">数学专业</button></div></div><div class="hero-stats"><div><strong id="formulaCount">60+</strong><span>公式卡</span></div><div><strong>8</strong><span>知识专题</span></div><div><strong>5</strong><span>步骤训练</span></div><div><strong>PWA</strong><span>可装到桌面</span></div></div></section>
+<!-- ============ 主页面 ============ -->
+<div class="view active" data-view="home">
+<section class="hero portal-hero">
+<div><p class="eyebrow">CALCULUS · ANALYSIS · APPLICATIONS</p>
+<h2>先选你的阶段，<br>再进入对应界面。</h2>
+<p>初学者从概念和互动演示开始；本科生查公式、解题、练步骤；数学专业深入级数、多元与微分方程。所有内容为通用微积分，不依赖某一本教材。</p>
+<div class="global-search"><input id="globalSearch" type="search" placeholder="全局搜索公式：洛必达 / 泰勒 / 梯度 / 换元…" aria-label="全局搜索公式"><button id="globalSearchBtn" class="primary" type="button">搜索</button></div>
+<p class="hint">试试点下面的卡片——每个板块都是独立界面，顶部或底部随时切换。</p></div>
+<div class="hero-stats"><div><strong id="formulaCount">60+</strong><span>公式卡</span></div><div><strong>3</strong><span>用户层级</span></div><div><strong>9</strong><span>功能板块</span></div><div><strong>PWA</strong><span>可装到桌面</span></div></div>
+</section>
+
+<section aria-label="三档入口"><h2 class="sec-title">你现在在哪一档？</h2>
+<div class="level-cards">
+<button class="level-card lc-begin" data-go="beginner" type="button"><span class="lc-tag">第一档</span><strong>🌱 初学者</strong><span>刚接触微积分：先看懂极限、导数、积分到底在说什么，拖动滑杆亲手感受，再做例题。</span><em>概念互动 → 例题 → 小练习</em></button>
+<button class="level-card lc-mid" data-go="formulas" data-level-link="进阶" type="button"><span class="lc-tag">第二档</span><strong>🎓 本科进阶</strong><span>正在上高数/微积分课：查公式、贴题解答、步骤训练、错题本，期末复习一条龙。</span><em>公式库 → 解题 → 错题复习</em></button>
+<button class="level-card lc-pro" data-go="formulas" data-level-link="专业" type="button"><span class="lc-tag">第三档</span><strong>∑ 数学专业</strong><span>数学分析方向：ε-δ、级数判敛、多元积分、微分方程，公式标注严格条件。</span><em>专业公式 → 图像验证 → 练习</em></button>
+</div></section>
+
+<section aria-label="功能宫格"><h2 class="sec-title">功能板块 · 点进去用</h2>
+<div class="func-grid">
+<button class="func-card" data-go="beginner" type="button"><b>🌱</b><strong>概念互动</strong><span>切线斜率、黎曼和滑杆演示</span></button>
+<button class="func-card" data-go="solve" type="button"><b>✎</b><strong>贴题解答</strong><span>粘贴题目或截图，AI 分步讲</span></button>
+<button class="func-card" data-go="formulas" type="button"><b>ƒ</b><strong>公式库</strong><span>60+ 公式卡，搜索收藏复制</span></button>
+<button class="func-card" data-go="graph" type="button"><b>📈</b><strong>函数图像</strong><span>输入表达式画图，看导数</span></button>
+<button class="func-card" data-go="steps" type="button"><b>🪜</b><strong>步骤训练</strong><span>先想下一步，再逐条揭晓</span></button>
+<button class="func-card" data-go="calc" type="button"><b>🧮</b><strong>微积分计算器</strong><span>数值导数、定积分、求根</span></button>
+<button class="func-card" data-go="practice" type="button"><b>🏆</b><strong>练习闯关</strong><span>选择题即时判分，记成绩</span></button>
+<button class="func-card" data-go="mistakes" type="button"><b>📌</b><strong>错题本 · 复习</strong><span>记错因，七日复习清单</span></button>
+<button class="func-card" data-go="history" type="button"><b>🕘</b><strong>历史记录</strong><span>解答过的题目都在这里</span></button>
+</div></section>
+
+<section class="panel daily"><h2 class="sec-title">今日一题</h2><p id="dailyQ" class="daily-q"></p>
+<div class="row"><button id="dailyReveal" class="chip" type="button">看答案</button><button class="chip" data-go="practice" type="button">去练习闯关 →</button></div>
+<p id="dailyA" class="hint hidden"></p></section>
+</div>
+
+<!-- ============ 初学者 ============ -->
+<div class="view" data-view="beginner">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<h2 class="sec-title big">🌱 初学者路线</h2>
+<p class="hint">不用先背公式。先用三句话抓住微积分，再拖滑杆亲手看，最后去做例题。</p>
+<div class="concept-cards">
+<article class="concept"><strong>极限</strong><p>“越来越靠近时，会趋向哪里？”它是微积分的地基：导数和积分都从极限长出来。</p><button class="chip" data-go="formulas" data-level-link="入门" type="button">看入门公式</button></article>
+<article class="concept"><strong>导数</strong><p>“变化得有多快？”曲线在一点的切线斜率。速度、增长率、极值都靠它。</p><button class="chip" data-go="steps" type="button">练求导步骤</button></article>
+<article class="concept"><strong>积分</strong><p>“把无穷多小块加起来是多少？”面积、体积、路程。求导的逆运算。</p><button class="chip" data-go="calc" type="button">试数值积分</button></article>
+</div>
+
+<section class="panel"><h3 class="subhead">互动一 · 导数是切线斜率</h3>
+<p class="hint">函数 y = x²。拖动 x₀，看切线怎样转动；斜率 = 2x₀，这就是导数。</p>
+<canvas id="tangentCanvas" width="900" height="440"></canvas>
+<div class="slider-row"><label>x₀ = <b id="tangentXVal">1.0</b></label><input id="tangentX" type="range" min="-2.5" max="2.5" step="0.1" value="1"><span id="tangentInfo" class="hint"></span></div></section>
+
+<section class="panel"><h3 class="subhead">互动二 · 积分是小矩形之和（黎曼和）</h3>
+<p class="hint">曲线 y = x² 在 [0,1] 下的面积。矩形越多，近似越接近真值 1/3 ≈ 0.3333。</p>
+<canvas id="riemannCanvas" width="900" height="440"></canvas>
+<div class="slider-row"><label>矩形数 n = <b id="riemannNVal">8</b></label><input id="riemannN" type="range" min="1" max="60" step="1" value="8"><span id="riemannInfo" class="hint"></span></div></section>
+
+<section class="panel"><h3 class="subhead">学完去哪？</h3><div class="row">
+<button class="chip" data-go="formulas" data-level-link="入门" type="button">入门公式卡</button>
+<button class="chip" data-go="steps" type="button">步骤训练</button>
+<button class="chip" data-go="practice" type="button">练习闯关</button>
+<button class="chip" data-go="solve" type="button">贴一道题试试</button></div></section>
+</div>
+
+<!-- ============ 解题 ============ -->
+<div class="view" data-view="solve">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
 <div id="banner" class="banner">解答由 AI 生成，可能有错，请核对定义域、适用条件与最终回代。章节选择只是可选参考，不选也能直接贴题。</div>
-<section id="solve" class="input-card"><h2 class="sec-title">贴题解答</h2><div class="sel-row"><select id="chSel" aria-label="选择参考章"></select><select id="secSel" aria-label="选择参考节" disabled></select></div><textarea id="q" placeholder="把题目粘贴到这里；也可以粘贴截图或上传图片。例：求 ∫ x·e^x dx，并说明选 u 的理由"></textarea><div class="input-tools"><label class="chip upload-chip" for="imageInput">📷 识别截图</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><span id="imageName" class="image-name"></span><button id="cleanText" class="chip" type="button">整理复制内容</button><button id="saveQuestion" class="chip" type="button">存入错题本</button></div><div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="待识别的题目截图"><div class="row"><span class="image-status" id="imageStatus"></span><button id="recognize" class="chip">识别图片中的题目</button><button id="removeImage" class="chip">移除图片</button></div></div><div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴截图。</div><div class="row between"><div class="chips" id="examples"></div><button id="go" class="primary">开始解答</button></div></section>
-<section id="out" class="out-card hidden"><div class="out-meta" id="outMeta"></div><div class="out-body" id="outBody"></div><div class="input-tools" style="margin-top:12px"><button id="copy" class="chip">复制</button><button id="clear" class="chip">清空</button><span style="flex:1"></span><a id="ms" href="https://mathsolver.microsoft.com/zh" target="_blank" rel="noopener" class="chip" style="text-decoration:none">微软数学</a><a id="wa" href="https://www.wolframalpha.com/" target="_blank" rel="noopener" class="chip" style="text-decoration:none">WolframAlpha</a></div></section>
-<section id="formulas"><div class="formula-head"><h2 class="sec-title">公式库</h2><input id="formulaSearch" type="search" placeholder="搜索：洛必达 / 泰勒 / 梯度…" aria-label="搜索公式"><button id="favOnly" class="chip" type="button" aria-pressed="false">★ 只看收藏</button></div><div id="catRow" class="cat-row"></div><p id="formulaMeta" class="hint"></p><div id="formulaGrid" class="formula-grid"></div><p id="formulaEmpty" class="hint hidden">没有匹配的公式，换个关键词或层级试试。</p></section>
-<section id="graph" class="panel"><h2 class="sec-title">函数图像实验室</h2><p class="hint">输入关于 x 的表达式，支持 + − * / ^、sin、cos、tan、exp、log、sqrt、abs、pi、e。橙线为原函数，蓝线为数值导数。</p><div class="graph-controls"><input id="expr" value="sin(x)/x" aria-label="函数表达式"><label>x 从 <input id="xmin" type="number" value="-10"></label><label>到 <input id="xmax" type="number" value="10"></label><label class="check"><input id="showDeriv" type="checkbox" checked> 显示导数</label><button id="drawBtn" class="primary" type="button">绘制</button></div><div class="preset-row"><button class="chip preset" data-expr="x^3-3*x" type="button">x³−3x</button><button class="chip preset" data-expr="exp(-x^2)" type="button">e^(−x²)</button><button class="chip preset" data-expr="log(abs(x))" type="button">ln|x|</button><button class="chip preset" data-expr="sin(x)/x" type="button">sin x / x</button><button class="chip preset" data-expr="1/(1+exp(-x))" type="button">Sigmoid</button></div><canvas id="plot" width="1000" height="520"></canvas><p id="plotMsg" class="hint"></p></section>
-<section id="steps" class="panel"><h2 class="sec-title">步骤训练</h2><p class="hint">先自己想下一步，再逐条揭晓。覆盖极限、链式法则、换元、分部积分与级数判敛。</p><div class="graph-controls"><select id="stepTopic"></select><button id="stepReset" class="chip" type="button">重来</button><button id="stepNext" class="primary" type="button">揭晓下一步</button></div><h3 id="stepTitle"></h3><div id="stepProblem" class="step-problem"></div><ol id="stepList" class="step-list"></ol><div class="progress"><span id="stepBar"></span></div><p id="stepMeta" class="hint"></p></section>
-<section id="mistakes" class="panel"><h2 class="sec-title">错题本 · 复习计划</h2><div class="mistake-grid"><form id="mistakeForm"><input id="mTitle" placeholder="题目 / 知识点" required><select id="mTopic"><option>极限</option><option>导数</option><option>积分</option><option>级数</option><option>多元</option><option>微分方程</option><option>其他</option></select><textarea id="mWrong" placeholder="我错在哪里"></textarea><textarea id="mRight" placeholder="正确做法 / 下次提醒"></textarea><button class="primary" type="submit">保存错题</button><button id="exportMistakes" class="chip" type="button">复制全部错题</button></form><div><ul id="mistakeList" class="mistake-list"></ul><p id="mistakeEmpty" class="hint">还没有错题。把最容易重复犯的错记下来，复习收益最高。</p><h3 class="subhead">七日复习清单</h3><ul id="planList" class="plan-list"></ul></div></div></section>
-<section id="history"><h2 class="sec-title">历史记录</h2><ul id="histList"></ul><div id="histEmpty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div></section>
-<div class="footer-note">公式与例题为通用微积分内容，不依赖某一本教材；AI 解答可能有错，请核对。<br>错题、收藏与复习进度只保存在本机浏览器。</div>
+<section class="input-card"><h2 class="sec-title">贴题解答</h2>
+<div class="sel-row"><select id="chSel" aria-label="选择参考章"></select><select id="secSel" aria-label="选择参考节" disabled></select></div>
+<textarea id="q" placeholder="把题目粘贴到这里；也可以粘贴截图或上传图片。例：求 ∫ x·e^x dx，并说明选 u 的理由"></textarea>
+<div class="input-tools"><label class="chip upload-chip" for="imageInput">📷 识别截图</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><span id="imageName" class="image-name"></span><button id="cleanText" class="chip" type="button">整理复制内容</button><button id="saveQuestion" class="chip" type="button">存入错题本</button></div>
+<div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="待识别的题目截图"><div class="row"><span class="image-status" id="imageStatus"></span><button id="recognize" class="chip">识别图片中的题目</button><button id="removeImage" class="chip">移除图片</button></div></div>
+<div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴截图。</div>
+<div class="row between"><div class="chips" id="examples"></div><button id="go" class="primary">开始解答</button></div></section>
+<section id="out" class="out-card hidden"><div class="out-meta" id="outMeta"></div><div class="out-body" id="outBody"></div>
+<div class="input-tools" style="margin-top:12px"><button id="copy" class="chip">复制</button><button id="clear" class="chip">清空</button><span style="flex:1"></span><a id="ms" href="https://mathsolver.microsoft.com/zh" target="_blank" rel="noopener" class="chip" style="text-decoration:none">微软数学</a><a id="wa" href="https://www.wolframalpha.com/" target="_blank" rel="noopener" class="chip" style="text-decoration:none">WolframAlpha</a></div></section>
+</div>
+
+<!-- ============ 公式库 ============ -->
+<div class="view" data-view="formulas">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section><div class="formula-head"><h2 class="sec-title">公式库</h2><input id="formulaSearch" type="search" placeholder="搜索：洛必达 / 泰勒 / 梯度…" aria-label="搜索公式"><button id="favOnly" class="chip" type="button" aria-pressed="false">★ 只看收藏</button></div>
+<div class="level-row"><button class="level-btn active" data-level="all" type="button">全部层级</button><button class="level-btn" data-level="入门" type="button">🌱 入门</button><button class="level-btn" data-level="进阶" type="button">🎓 进阶</button><button class="level-btn" data-level="专业" type="button">∑ 数学专业</button></div>
+<div id="catRow" class="cat-row"></div><p id="formulaMeta" class="hint"></p><div id="formulaGrid" class="formula-grid"></div><p id="formulaEmpty" class="hint hidden">没有匹配的公式，换个关键词或层级试试。</p></section>
+</div>
+
+<!-- ============ 图像 ============ -->
+<div class="view" data-view="graph">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section class="panel"><h2 class="sec-title">函数图像实验室</h2><p class="hint">输入关于 x 的表达式，支持 + − * / ^、sin、cos、tan、exp、log、sqrt、abs、pi、e。橙线为原函数，蓝线为数值导数。</p>
+<div class="graph-controls"><input id="expr" value="sin(x)/x" aria-label="函数表达式"><label>x 从 <input id="xmin" type="number" value="-10"></label><label>到 <input id="xmax" type="number" value="10"></label><label class="check"><input id="showDeriv" type="checkbox" checked> 显示导数</label><button id="drawBtn" class="primary" type="button">绘制</button></div>
+<div class="preset-row"><button class="chip preset" data-expr="x^3-3*x" type="button">x³−3x</button><button class="chip preset" data-expr="exp(-x^2)" type="button">e^(−x²)</button><button class="chip preset" data-expr="log(abs(x))" type="button">ln|x|</button><button class="chip preset" data-expr="sin(x)/x" type="button">sin x / x</button><button class="chip preset" data-expr="1/(1+exp(-x))" type="button">Sigmoid</button><button class="chip preset" data-expr="x*sin(1/x)" type="button">x·sin(1/x)</button><button class="chip preset" data-expr="sqrt(abs(x))" type="button">√|x|</button></div>
+<canvas id="plot" width="1000" height="520"></canvas><p id="plotMsg" class="hint"></p></section>
+</div>
+
+<!-- ============ 步骤 ============ -->
+<div class="view" data-view="steps">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section class="panel"><h2 class="sec-title">步骤训练</h2><p class="hint">先自己想下一步，再逐条揭晓。覆盖极限、链式法则、换元、分部积分与级数判敛。</p>
+<div class="graph-controls"><select id="stepTopic"></select><button id="stepReset" class="chip" type="button">重来</button><button id="stepNext" class="primary" type="button">揭晓下一步</button></div>
+<h3 id="stepTitle"></h3><div id="stepProblem" class="step-problem"></div><ol id="stepList" class="step-list"></ol><div class="progress"><span id="stepBar"></span></div><p id="stepMeta" class="hint"></p></section>
+</div>
+
+<!-- ============ 计算器 ============ -->
+<div class="view" data-view="calc">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section class="panel"><h2 class="sec-title">微积分计算器（数值）</h2>
+<p class="hint">输入 f(x) 表达式（语法同图像实验室），一次算出导数、定积分、函数值；还能二分法求根。数值结果用于验算，答题仍需解析步骤。</p>
+<div class="graph-controls"><input id="calcExpr" value="x^3-3*x" aria-label="函数表达式" style="flex:2">
+<label>x₀ <input id="calcX" type="number" value="1" step="any"></label>
+<label>积分 a <input id="calcA" type="number" value="0" step="any"></label>
+<label>b <input id="calcB" type="number" value="2" step="any"></label>
+<button id="calcBtn" class="primary" type="button">计算</button></div>
+<div class="preset-row"><button class="chip calc-preset" data-expr="sin(x)" type="button">sin x</button><button class="chip calc-preset" data-expr="exp(x)" type="button">eˣ</button><button class="chip calc-preset" data-expr="log(x)" type="button">ln x</button><button class="chip calc-preset" data-expr="1/(1+x^2)" type="button">1/(1+x²)</button><button class="chip calc-preset" data-expr="x^3-3*x" type="button">x³−3x</button></div>
+<div id="calcOut" class="calc-out"></div>
+<h3 class="subhead">二分法求根 f(x)=0</h3>
+<div class="graph-controls"><label>区间左 <input id="rootA" type="number" value="1" step="any"></label><label>右 <input id="rootB" type="number" value="2" step="any"></label><button id="rootBtn" class="chip" type="button">求根</button><span id="rootOut" class="hint"></span></div>
+</section></div>
+
+<!-- ============ 练习 ============ -->
+<div class="view" data-view="practice">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section class="panel"><h2 class="sec-title">练习闯关</h2>
+<p class="hint">点选项即时判分并讲为什么。成绩保存在本机，刷新不丢。</p>
+<div class="row between"><span id="quizScore" class="quiz-score"></span><button id="quizReset" class="chip" type="button">重置成绩</button></div>
+<div id="quizBox"></div></section>
+</div>
+
+<!-- ============ 错题 ============ -->
+<div class="view" data-view="mistakes">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section class="panel"><h2 class="sec-title">错题本 · 复习计划</h2><div class="mistake-grid">
+<form id="mistakeForm"><input id="mTitle" placeholder="题目 / 知识点" required><select id="mTopic"><option>极限</option><option>导数</option><option>积分</option><option>级数</option><option>多元</option><option>微分方程</option><option>其他</option></select><textarea id="mWrong" placeholder="我错在哪里"></textarea><textarea id="mRight" placeholder="正确做法 / 下次提醒"></textarea><button class="primary" type="submit">保存错题</button><button id="exportMistakes" class="chip" type="button">复制全部错题</button></form>
+<div><ul id="mistakeList" class="mistake-list"></ul><p id="mistakeEmpty" class="hint">还没有错题。把最容易重复犯的错记下来，复习收益最高。</p><h3 class="subhead">七日复习清单</h3><ul id="planList" class="plan-list"></ul></div>
+</div></section></div>
+
+<!-- ============ 历史 ============ -->
+<div class="view" data-view="history">
+<button class="back-btn" data-go="home" type="button">← 回主页</button>
+<section><h2 class="sec-title">历史记录</h2><ul id="histList"></ul><div id="histEmpty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div></section>
+</div>
+
+<div class="footer-note">公式与例题为通用微积分内容，不依赖某一本教材；AI 解答可能有错，请核对。<br>错题、收藏、成绩与复习进度只保存在本机浏览器。</div>
 </main>
-<nav class="bottom-nav"><a href="#solve">解题</a><a href="#formulas">公式</a><a href="#graph">图像</a><a href="#steps">步骤</a><a href="#mistakes">错题</a></nav>
-<script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script><script src="data/toc.js"></script><script src="assets/app.js?v=20260915d"></script><script src="assets/enhance.js?v=20261217b"></script>
+
+<nav class="bottom-nav" aria-label="底部导航">
+<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">入门</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="graph" type="button">图像</button><button data-go="practice" type="button">练习</button><button data-go="mistakes" type="button">错题</button>
+</nav>
+
+<script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script>
+<script src="data/toc.js"></script>
+<script src="assets/app.js?v=20260915d"></script>
+<script src="assets/enhance.js?v=20261217c"></script>
+<script src="assets/portal.js?v=20261217c"></script>
 </body></html>
