@@ -1,97 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f172a">
-<title>微积分助手 · Thomas 14e</title>
-<link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261217a">
-</head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f172a"><meta name="description" content="从初学者到数学专业：微积分公式库、分步讲解、函数图像、错题本与复习计划。"><title>微积分助手 · 从入门到数学分析</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/style.css?v=20261217b"></head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <div>
-      <h1>微积分助手</h1>
-      <p class="sub">Thomas' Calculus 14e（SI Units）· 中文分步讲解</p>
-    </div>
-    <nav class="nav" aria-label="主导航">
-      <a href="#solve">解题</a><a href="#formulas">公式</a><a href="#history">历史</a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="wrap top-in"><div><h1>微积分助手</h1><p class="sub">从入门到数学分析 · 不绑定某一本教材</p></div><nav class="nav" aria-label="主导航"><a href="#solve">解题</a><a href="#formulas">公式</a><a href="#graph">图像</a><a href="#steps">步骤</a><a href="#mistakes">错题</a><a href="#history">历史</a></nav><button id="themeBtn" class="chip" type="button">◐ 主题</button></div></header>
 <main class="wrap">
-  <div id="banner" class="banner">已上线。解答由 AI 生成并<b>检索教材对应章节原文</b>作参考，可能有错，请务必自己核对。教材原文只存在服务端，不会下发到浏览器。</div>
-
-  <section id="solve" class="input-card" aria-label="解题">
-    <h2 class="sec-title">贴题解答</h2>
-    <div class="sel-row">
-      <select id="chSel" aria-label="选择章"></select>
-      <select id="secSel" aria-label="选择节" disabled></select>
-    </div>
-    <textarea id="q" placeholder="把电子书题目粘贴到这里；也可以粘贴截图或上传图片"></textarea>
-    <div class="input-tools">
-      <label class="chip upload-chip" for="imageInput">📷 识别截图</label>
-      <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-      <span id="imageName" class="image-name"></span>
-      <button id="cleanText" class="chip" type="button">整理复制内容</button>
-    </div>
-    <div id="imagePreviewWrap" class="image-preview-wrap hidden">
-      <img id="imagePreview" alt="待识别的题目截图">
-      <div class="row">
-        <span class="image-status" id="imageStatus"></span>
-        <button id="recognize" class="chip">识别图片中的题目</button>
-        <button id="removeImage" class="chip">移除图片</button>
-      </div>
-    </div>
-    <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴电子书截图。</div>
-    <div class="row between">
-      <div class="chips" id="examples"></div>
-      <button id="go" class="primary">开始解答</button>
-    </div>
-  </section>
-
-  <section id="out" class="out-card hidden">
-    <div class="out-meta" id="outMeta"></div>
-    <div class="out-body" id="outBody"></div>
-    <div class="input-tools" style="margin-top:12px">
-      <button id="copy" class="chip">复制</button>
-      <button id="clear" class="chip">清空</button>
-      <span style="flex:1"></span>
-      <a id="ms" href="https://mathsolver.microsoft.com/zh" target="_blank" rel="noopener" class="chip" style="text-decoration:none">微软数学</a>
-      <a id="wa" href="https://www.wolframalpha.com/" target="_blank" rel="noopener" class="chip" style="text-decoration:none">WolframAlpha</a>
-    </div>
-  </section>
-
-  <section id="formulas" aria-label="常用公式">
-    <div class="formula-head">
-      <h2 class="sec-title">常用公式</h2>
-      <input id="formulaSearch" type="search" placeholder="搜索公式：导数 / 积分 / 极限…" aria-label="搜索公式">
-      <button id="favOnly" class="chip" type="button" aria-pressed="false">★ 只看收藏</button>
-    </div>
-    <div id="formulaGrid" class="formula-grid"></div>
-    <p id="formulaEmpty" class="hint hidden">没有匹配的公式，换个关键词试试。</p>
-  </section>
-
-  <section id="history">
-    <h2 class="sec-title">历史记录</h2>
-    <ul id="histList"></ul>
-    <div id="histEmpty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div>
-  </section>
-
-  <div class="footer-note">
-    解答由 AI 生成，可能有错，请务必自己核对。<br>
-    教材章节索引仅收录目录标题（章节号 / 标题），不含任何教材题目或解答内容。
-  </div>
+<section class="hero"><div><p class="eyebrow">CALCULUS · ANALYSIS · APPLICATIONS</p><h2>查公式、看图像、拆步骤、记错题，一处完成。</h2><p>初学者从概念与例题进入，本科生按专题复习，数学专业可深入级数、多元微积分与微分方程。公式标注适用条件，重要结果建议回代检验。</p><div class="level-row"><button class="level-btn active" data-level="all" type="button">全部层级</button><button class="level-btn" data-level="入门" type="button">入门</button><button class="level-btn" data-level="进阶" type="button">进阶</button><button class="level-btn" data-level="专业" type="button">数学专业</button></div></div><div class="hero-stats"><div><strong id="formulaCount">60+</strong><span>公式卡</span></div><div><strong>8</strong><span>知识专题</span></div><div><strong>5</strong><span>步骤训练</span></div><div><strong>PWA</strong><span>可装到桌面</span></div></div></section>
+<div id="banner" class="banner">解答由 AI 生成，可能有错，请核对定义域、适用条件与最终回代。章节选择只是可选参考，不选也能直接贴题。</div>
+<section id="solve" class="input-card"><h2 class="sec-title">贴题解答</h2><div class="sel-row"><select id="chSel" aria-label="选择参考章"></select><select id="secSel" aria-label="选择参考节" disabled></select></div><textarea id="q" placeholder="把题目粘贴到这里；也可以粘贴截图或上传图片。例：求 ∫ x·e^x dx，并说明选 u 的理由"></textarea><div class="input-tools"><label class="chip upload-chip" for="imageInput">📷 识别截图</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><span id="imageName" class="image-name"></span><button id="cleanText" class="chip" type="button">整理复制内容</button><button id="saveQuestion" class="chip" type="button">存入错题本</button></div><div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="待识别的题目截图"><div class="row"><span class="image-status" id="imageStatus"></span><button id="recognize" class="chip">识别图片中的题目</button><button id="removeImage" class="chip">移除图片</button></div></div><div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴截图。</div><div class="row between"><div class="chips" id="examples"></div><button id="go" class="primary">开始解答</button></div></section>
+<section id="out" class="out-card hidden"><div class="out-meta" id="outMeta"></div><div class="out-body" id="outBody"></div><div class="input-tools" style="margin-top:12px"><button id="copy" class="chip">复制</button><button id="clear" class="chip">清空</button><span style="flex:1"></span><a id="ms" href="https://mathsolver.microsoft.com/zh" target="_blank" rel="noopener" class="chip" style="text-decoration:none">微软数学</a><a id="wa" href="https://www.wolframalpha.com/" target="_blank" rel="noopener" class="chip" style="text-decoration:none">WolframAlpha</a></div></section>
+<section id="formulas"><div class="formula-head"><h2 class="sec-title">公式库</h2><input id="formulaSearch" type="search" placeholder="搜索：洛必达 / 泰勒 / 梯度…" aria-label="搜索公式"><button id="favOnly" class="chip" type="button" aria-pressed="false">★ 只看收藏</button></div><div id="catRow" class="cat-row"></div><p id="formulaMeta" class="hint"></p><div id="formulaGrid" class="formula-grid"></div><p id="formulaEmpty" class="hint hidden">没有匹配的公式，换个关键词或层级试试。</p></section>
+<section id="graph" class="panel"><h2 class="sec-title">函数图像实验室</h2><p class="hint">输入关于 x 的表达式，支持 + − * / ^、sin、cos、tan、exp、log、sqrt、abs、pi、e。橙线为原函数，蓝线为数值导数。</p><div class="graph-controls"><input id="expr" value="sin(x)/x" aria-label="函数表达式"><label>x 从 <input id="xmin" type="number" value="-10"></label><label>到 <input id="xmax" type="number" value="10"></label><label class="check"><input id="showDeriv" type="checkbox" checked> 显示导数</label><button id="drawBtn" class="primary" type="button">绘制</button></div><div class="preset-row"><button class="chip preset" data-expr="x^3-3*x" type="button">x³−3x</button><button class="chip preset" data-expr="exp(-x^2)" type="button">e^(−x²)</button><button class="chip preset" data-expr="log(abs(x))" type="button">ln|x|</button><button class="chip preset" data-expr="sin(x)/x" type="button">sin x / x</button><button class="chip preset" data-expr="1/(1+exp(-x))" type="button">Sigmoid</button></div><canvas id="plot" width="1000" height="520"></canvas><p id="plotMsg" class="hint"></p></section>
+<section id="steps" class="panel"><h2 class="sec-title">步骤训练</h2><p class="hint">先自己想下一步，再逐条揭晓。覆盖极限、链式法则、换元、分部积分与级数判敛。</p><div class="graph-controls"><select id="stepTopic"></select><button id="stepReset" class="chip" type="button">重来</button><button id="stepNext" class="primary" type="button">揭晓下一步</button></div><h3 id="stepTitle"></h3><div id="stepProblem" class="step-problem"></div><ol id="stepList" class="step-list"></ol><div class="progress"><span id="stepBar"></span></div><p id="stepMeta" class="hint"></p></section>
+<section id="mistakes" class="panel"><h2 class="sec-title">错题本 · 复习计划</h2><div class="mistake-grid"><form id="mistakeForm"><input id="mTitle" placeholder="题目 / 知识点" required><select id="mTopic"><option>极限</option><option>导数</option><option>积分</option><option>级数</option><option>多元</option><option>微分方程</option><option>其他</option></select><textarea id="mWrong" placeholder="我错在哪里"></textarea><textarea id="mRight" placeholder="正确做法 / 下次提醒"></textarea><button class="primary" type="submit">保存错题</button><button id="exportMistakes" class="chip" type="button">复制全部错题</button></form><div><ul id="mistakeList" class="mistake-list"></ul><p id="mistakeEmpty" class="hint">还没有错题。把最容易重复犯的错记下来，复习收益最高。</p><h3 class="subhead">七日复习清单</h3><ul id="planList" class="plan-list"></ul></div></div></section>
+<section id="history"><h2 class="sec-title">历史记录</h2><ul id="histList"></ul><div id="histEmpty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div></section>
+<div class="footer-note">公式与例题为通用微积分内容，不依赖某一本教材；AI 解答可能有错，请核对。<br>错题、收藏与复习进度只保存在本机浏览器。</div>
 </main>
-<nav class="bottom-nav" aria-label="移动端导航">
-  <a href="#solve">解题</a><a href="#formulas">公式</a><a href="#history">历史</a>
-</nav>
-<script src="vendor/katex/katex.min.js"></script>
-<script src="vendor/katex/auto-render.min.js"></script>
-<script src="vendor/marked.umd.js"></script>
-<script src="data/toc.js"></script>
-<script src="assets/app.js?v=20260915d"></script>
-<script src="assets/enhance.js?v=20261217a"></script>
-</body>
-</html>
+<nav class="bottom-nav"><a href="#solve">解题</a><a href="#formulas">公式</a><a href="#graph">图像</a><a href="#steps">步骤</a><a href="#mistakes">错题</a></nav>
+<script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script><script src="data/toc.js"></script><script src="assets/app.js?v=20260915d"></script><script src="assets/enhance.js?v=20261217b"></script>
+</body></html>
