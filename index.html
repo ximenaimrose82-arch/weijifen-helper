@@ -3,38 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
 <title>微积分助手 · Thomas 14e</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20260915d">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
 </head>
 <body>
-
 <header class="top">
-  <div class="wrap">
-    <h1>微积分助手</h1>
-    <p class="sub">Thomas' Calculus 14e（SI Units）· 中文分步讲解</p>
+  <div class="wrap top-in">
+    <div>
+      <h1>微积分助手</h1>
+      <p class="sub">Thomas' Calculus 14e（SI Units）· 中文分步讲解</p>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <a href="#solve">解题</a><a href="#formulas">公式</a><a href="#history">历史</a>
+    </nav>
   </div>
 </header>
-
 <main class="wrap">
-
   <div id="banner" class="banner">已上线。解答由 AI 生成并<b>检索教材对应章节原文</b>作参考，可能有错，请务必自己核对。教材原文只存在服务端，不会下发到浏览器。</div>
 
-  <div class="input-card">
+  <section id="solve" class="input-card" aria-label="解题">
+    <h2 class="sec-title">贴题解答</h2>
     <div class="sel-row">
       <select id="chSel" aria-label="选择章"></select>
       <select id="secSel" aria-label="选择节" disabled></select>
     </div>
-
     <textarea id="q" placeholder="把电子书题目粘贴到这里；也可以粘贴截图或上传图片"></textarea>
-
     <div class="input-tools">
       <label class="chip upload-chip" for="imageInput">📷 识别截图</label>
       <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       <span id="imageName" class="image-name"></span>
       <button id="cleanText" class="chip" type="button">整理复制内容</button>
     </div>
-
     <div id="imagePreviewWrap" class="image-preview-wrap hidden">
       <img id="imagePreview" alt="待识别的题目截图">
       <div class="row">
@@ -43,14 +44,12 @@
         <button id="removeImage" class="chip">移除图片</button>
       </div>
     </div>
-
     <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴电子书截图。</div>
-
     <div class="row between">
       <div class="chips" id="examples"></div>
       <button id="go" class="primary">开始解答</button>
     </div>
-  </div>
+  </section>
 
   <section id="out" class="out-card hidden">
     <div class="out-meta" id="outMeta"></div>
@@ -64,25 +63,35 @@
     </div>
   </section>
 
-  <div style="margin-top:20px">
-    <div style="font-size:14px;font-family:var(--font-sans);color:var(--ink-light);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
-      <span>历史记录</span>
+  <section id="formulas" aria-label="常用公式">
+    <div class="formula-head">
+      <h2 class="sec-title">常用公式</h2>
+      <input id="formulaSearch" type="search" placeholder="搜索公式：导数 / 积分 / 极限…" aria-label="搜索公式">
+      <button id="favOnly" class="chip" type="button" aria-pressed="false">★ 只看收藏</button>
     </div>
+    <div id="formulaGrid" class="formula-grid"></div>
+    <p id="formulaEmpty" class="hint hidden">没有匹配的公式，换个关键词试试。</p>
+  </section>
+
+  <section id="history">
+    <h2 class="sec-title">历史记录</h2>
     <ul id="histList"></ul>
     <div id="histEmpty">还没有记录。解答过的题目会自动存这里（只存在你本机浏览器里）。</div>
-  </div>
+  </section>
 
   <div class="footer-note">
     解答由 AI 生成，可能有错，请务必自己核对。<br>
     教材章节索引仅收录目录标题（章节号 / 标题），不含任何教材题目或解答内容。
   </div>
-
 </main>
-
+<nav class="bottom-nav" aria-label="移动端导航">
+  <a href="#solve">解题</a><a href="#formulas">公式</a><a href="#history">历史</a>
+</nav>
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/katex/auto-render.min.js"></script>
 <script src="vendor/marked.umd.js"></script>
 <script src="data/toc.js"></script>
 <script src="assets/app.js?v=20260915d"></script>
+<script src="assets/enhance.js?v=20261217a"></script>
 </body>
 </html>
