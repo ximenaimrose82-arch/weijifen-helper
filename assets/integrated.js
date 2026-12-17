@@ -3,12 +3,12 @@
 function $(s){return document.querySelector(s)} function $$(s){return Array.from(document.querySelectorAll(s))}
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-var VIEWS=["home","beginner","labs","solve","formulas","graph","steps","calc","practice","exam","mistakes","history"];
-function go(v){if(VIEWS.indexOf(v)<0)v="home";$$(".view").forEach(function(x){x.classList.toggle("active",x.dataset.view===v)});$$("[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===v)});if(location.hash!=="#/"+v)history.replaceState(null,"","#/"+v);window.scrollTo({top:0,behavior:"smooth"});save("calc_last_view",v);if(v==="labs")drawAllLabs();updateContinue();}
+var VIEWS=["welcome","home","beginner","labs","solve","formulas","graph","steps","calc","practice","exam","mistakes","history"];
+function go(v){if(VIEWS.indexOf(v)<0)v="welcome";$$(".view").forEach(function(x){x.classList.toggle("active",x.dataset.view===v)});$$("[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===v)});if(location.hash!=="#/"+v)history.replaceState(null,"","#/"+v);window.scrollTo({top:0,behavior:"smooth"});if(v!=="welcome"&&v!=="home")save("calc_last_view",v);if(v==="labs")drawAllLabs();updateContinue();}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b&&VIEWS.indexOf(b.dataset.go)>=0){e.preventDefault();e.stopPropagation();go(b.dataset.go);var lvl=b.dataset.levelLink;if(lvl){var lb=document.querySelector('.level-btn[data-level="'+lvl+'"]');if(lb)lb.click();}}},true);
-window.addEventListener("hashchange",function(){go(location.hash.replace("#/","")||"home")});
-var NAMES={home:"欢迎页",beginner:"初学者路线",labs:"概念实验室",solve:"贴题解答",formulas:"公式库",graph:"函数图像",steps:"步骤训练",calc:"计算器",practice:"练习闯关",exam:"期末组卷",mistakes:"错题与复习",history:"历史记录"};
-function updateContinue(){var v=load("calc_last_view","labs");if(v==="home")v="labs";var t=$("#continueTitle"),b=$("#continueBtn");if(t)t.textContent="继续上次："+(NAMES[v]||"概念实验室");if(b)b.dataset.go=v;}
+window.addEventListener("hashchange",function(){go(location.hash.replace("#/","")||"welcome")});
+var NAMES={welcome:"欢迎页",home:"探索页",beginner:"初学者路线",labs:"概念实验室",solve:"贴题解答",formulas:"公式库",graph:"函数图像",steps:"步骤训练",calc:"计算器",practice:"练习闯关",exam:"期末组卷",mistakes:"错题与复习",history:"历史记录"};
+function updateContinue(){var v=load("calc_last_view","labs");if(v==="home"||v==="welcome")v="labs";var t=$("#continueTitle"),b=$("#continueBtn");if(t)t.textContent="继续上次："+(NAMES[v]||"概念实验室");if(b)b.dataset.go=v;}
 $$(".share-btn").forEach(function(b){b.addEventListener("click",function(){var url=location.href;function done(){b.textContent="链接已复制 ✓";setTimeout(function(){b.textContent="分享本页";},1800)}if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done)}else{prompt("复制分享链接",url)}})});
 
 /* canvas helpers */
@@ -97,5 +97,13 @@ if($("#examStart"))$("#examStart").addEventListener("click",startExam);
 if($("#examGrade"))$("#examGrade").addEventListener("click",gradeExam);
 if($("#examSaveWrong"))$("#examSaveWrong").addEventListener("click",saveWrong);
 renderExam();updateContinue();
-var initial=location.hash.replace("#/","")||"home";if(VIEWS.indexOf(initial)>=0)go(initial);
+
+/* 欢迎页微实验：拖 h，割线逼近切线（Brilliant 式先动手） */
+var gateH=document.getElementById("gateH");
+function drawGate(){if(!gateH)return;var h=parseFloat(gateH.value),m=2+h;
+ var line=document.getElementById("gateTangent"),out=document.getElementById("gateSlope");
+ if(line){var dx=150,dy=dx*Math.min(m,3.6)*0.16;line.setAttribute("x1",565-dx);line.setAttribute("y1",40+dy);line.setAttribute("x2",565+dx);line.setAttribute("y2",40-dy);}
+ if(out)out.textContent=h<0.12?"斜率 ≈ 2.00 · 这就是导数":"斜率 "+m.toFixed(2);}
+if(gateH){gateH.addEventListener("input",drawGate);drawGate();}
+var initial=location.hash.replace("#/","")||"welcome";if(VIEWS.indexOf(initial)>=0)go(initial);
 })();

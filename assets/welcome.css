@@ -1,0 +1,122 @@
+/* ===== 扎实重做 2026-12-17g：欢迎页门面 → 探索页入口卡 → 模块沉浸页 =====
+   学《新生指南》：第一屏纯门面无需滚动；进去后全宽入口卡点模块；
+   模块页只有返回+标题。删顶部/底部小导航。按钮一律大且统一。 */
+
+/* 布局收窄到指南式单列，模块页沉浸 */
+main.wrap{max-width:880px;padding:0 18px 56px}
+body{padding-bottom:0!important}
+.view{animation:viewIn .3s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 欢迎页：全屏门面 ---------- */
+.view[data-view="welcome"]{position:fixed;inset:0;z-index:40;overflow:hidden}
+.hero-gate{position:relative;height:100dvh;min-height:560px;display:flex;flex-direction:column;
+  background:radial-gradient(900px 480px at 50% -12%,rgba(240,192,120,.30),transparent 62%),
+             radial-gradient(700px 420px at 88% 108%,rgba(91,141,239,.28),transparent 60%),
+             linear-gradient(165deg,#16294f 0%,#0d1730 55%,#1d1440 100%);
+  color:#e8edf7;text-align:center}
+.gate-top{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;font-size:15px}
+.gate-logo{font-family:var(--font-serif);font-weight:700;letter-spacing:2px;color:#f0c978}
+.gate-ver{color:#9fb0cc;font-size:13px;letter-spacing:1px}
+.gate-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px 96px}
+.gate-badge{margin-bottom:18px}
+.gate-ring{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;
+  border:2px solid rgba(240,192,120,.75);border-radius:50%;font-family:var(--font-serif);
+  font-size:58px;color:#f0c978;background:rgba(15,23,42,.45);
+  box-shadow:0 0 0 10px rgba(240,192,120,.08),0 18px 44px rgba(0,0,0,.45)}
+.gate-kicker{letter-spacing:6px;font-size:14px;color:#f0c978;font-weight:700}
+.hero-gate h1{font-family:var(--font-serif);font-size:64px;line-height:1.15;letter-spacing:8px;margin:10px 0 4px;color:#fff}
+.gate-en{letter-spacing:5px;font-size:13px;color:#9fb0cc}
+.gate-line{display:flex;align-items:center;gap:12px;margin:20px 0 14px;width:min(340px,70vw)}
+.gate-line::before,.gate-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(240,192,120,.8),transparent)}
+.gate-line .dia{width:9px;height:9px;background:#f0c978;transform:rotate(45deg);flex:none}
+.gate-sub{font-size:19px;letter-spacing:2px}
+.gate-sub b{color:#f0c978}
+.gate-motto{margin-top:10px;font-size:16px;color:#c6d2ea;letter-spacing:1px}
+.gate-stats{display:flex;gap:44px;margin:26px 0 30px}
+.gstat b{display:block;font-family:var(--font-serif);font-size:34px;color:#f0c978;line-height:1.1}
+.gstat span{font-size:13px;color:#9fb0cc;letter-spacing:1px}
+.gate-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.gate-btn{min-width:196px;height:60px;padding:0 34px;border-radius:16px;font-size:18px;font-weight:700;
+  letter-spacing:2px;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s}
+.gate-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.gate-btn.primary{background:linear-gradient(135deg,#f0c978,#c9963c);color:#1a1405;border:none;
+  box-shadow:0 14px 34px rgba(212,169,78,.35)}
+.gate-btn.ghost{background:rgba(15,23,42,.35);color:#f0c978;border:1.5px solid rgba(240,192,120,.7)}
+.gate-note{margin-top:18px;font-size:14px;color:#9fb0cc}
+.gate-scene{position:absolute;left:0;right:0;bottom:34px;width:100%;height:104px;pointer-events:none}
+.gate-foot{position:absolute;left:0;right:0;bottom:12px;font-size:12px;color:rgba(159,176,204,.85);letter-spacing:1px}
+.rise{animation:rise .7s ease both}
+.r1{animation-delay:.05s}.r2{animation-delay:.16s}.r3{animation-delay:.28s}.r4{animation-delay:.4s}.r5{animation-delay:.52s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise,.view{animation:none}}
+@media(max-width:640px){
+  .hero-gate h1{font-size:46px;letter-spacing:5px}
+  .gate-ring{width:80px;height:80px;font-size:48px}
+  .gate-stats{gap:30px;margin:20px 0 24px}
+  .gate-btn{min-width:158px;height:58px;font-size:17px;padding:0 22px}
+  .gate-center{padding-bottom:110px}
+  .gate-sub{font-size:17px}
+}
+
+/* ---------- 探索页：全宽入口卡（指南式） ---------- */
+.hub-head{display:flex;align-items:center;gap:12px;padding:20px 2px 6px}
+.hub-logo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+  border:1.5px solid var(--gold);color:var(--gold2);font-family:var(--font-serif);font-size:26px;background:var(--card)}
+.hub-name{font-family:var(--font-serif);font-size:21px;font-weight:700;letter-spacing:3px;color:var(--gold2)}
+.hub-ver{color:var(--ink-light);font-size:13px}
+.theme-btn{margin-left:auto;min-width:104px!important}
+.page-title{font-family:var(--font-serif);font-size:27px;letter-spacing:2px;margin:16px 0 16px;color:var(--ink)}
+.group-title{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--gold2);margin:26px 2px 10px}
+.entry-card{display:flex;align-items:center;gap:16px;width:100%;height:88px;padding:0 20px;margin-bottom:12px;
+  text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;cursor:pointer;
+  color:var(--ink);font-family:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.entry-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 30px var(--shadow)}
+.entry-card:active{transform:scale(.995)}
+.entry-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;
+  border-radius:16px;background:var(--bg2);border:1px solid var(--line);font-size:27px;color:var(--gold2)}
+.entry-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.entry-name{font-size:19px;font-weight:700;letter-spacing:1px}
+.entry-desc{font-size:14px;color:var(--ink-light);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-arrow{flex:none;font-size:30px;color:var(--gold2);line-height:1}
+.global-search{max-width:none;margin:0 0 14px}
+.continue-card{margin:0 0 6px}
+.muted-tip{margin-top:26px;font-size:13px;color:var(--ink-light);text-align:center;line-height:1.8}
+@media(max-width:640px){
+  .entry-card{height:92px;padding:0 16px;gap:13px}
+  .entry-ico{width:50px;height:50px;font-size:24px;border-radius:14px}
+  .entry-name{font-size:18px}
+  .hub-ver{display:none}
+}
+
+/* ---------- 模块沉浸页 ---------- */
+.view:not([data-view="welcome"]):not([data-view="home"]){padding-top:18px}
+.back-btn{min-width:148px!important;margin:0 0 14px!important;font-size:15px}
+.room-head h2,.sec-title.big{font-size:29px}
+.lab-grid{grid-template-columns:1fr}          /* 实验室一列沉浸，一屏一个实验 */
+.lab-card{padding:24px}
+.lab-card h3{font-size:22px}
+.lab-card p{font-size:15px}
+.lab-control input[type=range]{height:48px}
+.concept-cards{grid-template-columns:1fr}
+@media(min-width:900px){.concept-cards{grid-template-columns:repeat(3,1fr)}}
+.panel,.input-card,.out-card{border-radius:18px}
+input,select,textarea{font-size:16px}         /* 防 iOS 聚焦缩放 */
+.gate-play{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;display:flex;align-items:center;gap:14px;
+  padding:8px 20px;border-radius:999px;background:rgba(13,23,48,.62);border:1px solid rgba(240,192,120,.45);
+  backdrop-filter:blur(6px);font-size:14px;color:#c6d2ea;white-space:nowrap;z-index:2}
+.gate-play input[type=range]{width:200px;height:44px;accent-color:#f0c978;cursor:pointer}
+.gate-play b{color:#f0c978;min-width:118px;text-align:left}
+@media(max-width:640px){.gate-play{bottom:158px;padding:6px 14px;gap:9px;font-size:13px;max-width:94vw}
+  .gate-play input[type=range]{width:118px}.gate-play b{min-width:96px}}
+/* 修正微实验定位（rise 动画 transform 覆盖 translateX）与手机欢迎页重叠 */
+.gate-play{left:0;right:0;margin:0 auto;width:fit-content;transform:none}
+@media(max-width:640px){
+  .gate-cta{flex-wrap:nowrap;width:100%}
+  .gate-btn{flex:1;min-width:0;padding:0 10px}
+  .gate-play{position:static;margin-top:16px}
+  .gate-center{padding-bottom:128px;justify-content:flex-start;padding-top:2vh}
+  .gate-badge{margin-bottom:12px}
+  .gate-stats{margin:16px 0 20px}
+}

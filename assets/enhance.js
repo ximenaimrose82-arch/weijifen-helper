@@ -67,7 +67,7 @@ var F=[
 var grid=document.getElementById('formulaGrid'); if(!grid) return;
 var search=document.getElementById('formulaSearch'), favBtn=document.getElementById('favOnly'), empty=document.getElementById('formulaEmpty'), meta=document.getElementById('formulaMeta'), catRow=document.getElementById('catRow');
 var favOnly=false, level='all', cat='全部';
-document.getElementById('formulaCount').textContent=F.length;
+var fc=document.getElementById('formulaCount'); if(fc)fc.textContent=F.length;
 function load(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 var cats=['全部']; F.forEach(function(f){if(cats.indexOf(f[0])<0)cats.push(f[0])});

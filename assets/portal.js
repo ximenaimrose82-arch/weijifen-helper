@@ -7,9 +7,9 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 
 /* ---------- 视图路由：主页面点板块进子界面 ---------- */
-var VIEWS=["home","beginner","labs","solve","formulas","graph","steps","calc","practice","exam","mistakes","history"];
+var VIEWS=["welcome","home","beginner","labs","solve","formulas","graph","steps","calc","practice","exam","mistakes","history"];
 function go(view){
-  if(VIEWS.indexOf(view)<0)view="home";
+  if(VIEWS.indexOf(view)<0)view="welcome";
   $$(".view").forEach(function(v){v.classList.toggle("active",v.dataset.view===view)});
   $$("[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===view)});
   if(location.hash!=="#/"+view)history.replaceState(null,"","#/"+view);
@@ -22,7 +22,7 @@ document.addEventListener("click",function(e){
   go(b.dataset.go);
   if(lvl){var lb=document.querySelector('.level-btn[data-level="'+lvl+'"]');if(lb)lb.click();}
 });
-window.addEventListener("hashchange",function(){go(location.hash.replace("#/","")||"home")});
+window.addEventListener("hashchange",function(){go(location.hash.replace("#/","")||"welcome")});
 
 /* ---------- 全局搜索直达公式库 ---------- */
 function globalSearch(){
@@ -162,6 +162,6 @@ $("#dailyA").textContent="答案："+DAILY[dayIdx][1];
 $("#dailyReveal").addEventListener("click",function(){$("#dailyA").classList.toggle("hidden")});
 
 /* ---------- 初始路由 ---------- */
-go(location.hash.replace("#/","")||"home");
+go(location.hash.replace("#/","")||"welcome");
 calc();
 })();
