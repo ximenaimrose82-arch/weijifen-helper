@@ -1,5 +1,5 @@
-const CACHE='weijifen-20261217c';
-const ASSETS=['./','index.html','assets/style.css?v=20261217c','assets/enhance.js?v=20261217c','assets/portal.css?v=20261217c','assets/portal.js?v=20261217c','assets/app.js?v=20260915d','assets/icon.svg','manifest.webmanifest','data/toc.js','vendor/katex/katex.min.css','vendor/katex/katex.min.js','vendor/katex/auto-render.min.js','vendor/marked.umd.js'];
+const CACHE='weijifen-20261217d';
+const ASSETS=['./','index.html','assets/style.css?v=20261217d','assets/enhance.js?v=20261217d','assets/portal.css?v=20261217d','assets/portal.js?v=20261217d','assets/integrated.css?v=20261217d','assets/integrated.js?v=20261217d','assets/app.js?v=20260915d','assets/icon.svg','manifest.webmanifest','data/toc.js','vendor/katex/katex.min.css','vendor/katex/katex.min.js','vendor/katex/auto-render.min.js','vendor/marked.umd.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

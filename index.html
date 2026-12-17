@@ -5,12 +5,13 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css?v=20261217c">
-<link rel="stylesheet" href="assets/portal.css?v=20261217c"></head>
+<link rel="stylesheet" href="assets/portal.css?v=20261217c">
+<link rel="stylesheet" href="assets/integrated.css?v=20261217d"></head>
 <body>
 <header class="top"><div class="wrap top-in">
 <button class="brand" data-go="home" type="button" aria-label="回到主页"><span class="brand-mark">∫</span><span><strong>微积分助手</strong><small>从入门到数学分析 · 不绑定教材</small></span></button>
 <nav class="nav" aria-label="主导航">
-<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">初学者</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="graph" type="button">图像</button><button data-go="practice" type="button">练习</button><button data-go="mistakes" type="button">错题</button>
+<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">初学者</button><button data-go="labs" type="button">实验室</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="graph" type="button">图像</button><button data-go="practice" type="button">练习</button><button data-go="exam" type="button">期末组卷</button><button data-go="mistakes" type="button">错题</button>
 </nav>
 <button id="themeBtn" class="chip" type="button">◐ 主题</button>
 </div></header>
@@ -18,25 +19,27 @@
 <main class="wrap">
 <!-- ============ 主页面 ============ -->
 <div class="view active" data-view="home">
-<section class="hero portal-hero">
+<section class="welcome">
 <div><p class="eyebrow">CALCULUS · ANALYSIS · APPLICATIONS</p>
-<h2>先选你的阶段，<br>再进入对应界面。</h2>
-<p>初学者从概念和互动演示开始；本科生查公式、解题、练步骤；数学专业深入级数、多元与微分方程。所有内容为通用微积分，不依赖某一本教材。</p>
+<h2>把微积分拖出来看</h2>
+<p>欢迎来到微积分助手。先选你的阶段，再进入对应模块房间：拖动探索概念、查公式、贴题解答、画图验算、练习闯关、期末组卷，一站完成。不绑定某一本教材。</p><div class="hero-actions"><button class="primary big-btn" data-go="labs" type="button">进入概念实验室 →</button><button class="chip big-btn" data-go="exam" type="button">期末组卷</button></div>
 <div class="global-search"><input id="globalSearch" type="search" placeholder="全局搜索公式：洛必达 / 泰勒 / 梯度 / 换元…" aria-label="全局搜索公式"><button id="globalSearchBtn" class="primary" type="button">搜索</button></div>
-<p class="hint">试试点下面的卡片——每个板块都是独立界面，顶部或底部随时切换。</p></div>
-<div class="hero-stats"><div><strong id="formulaCount">60+</strong><span>公式卡</span></div><div><strong>3</strong><span>用户层级</span></div><div><strong>9</strong><span>功能板块</span></div><div><strong>PWA</strong><span>可装到桌面</span></div></div>
+<p class="hint">大卡片点进去就是独立模块；主要入口都在页面上方，不用去底部找小按钮。</p></div>
+<div class="hero-stats"><div><strong id="formulaCount">60+</strong><span>公式卡</span></div><div><strong>3</strong><span>用户层级</span></div><div><strong>11</strong><span>功能模块</span></div><div><strong>PWA</strong><span>可装到桌面</span></div></div>
 </section>
+<div class="continue-card"><div><strong id="continueTitle">继续上次：概念实验室</strong><span>进度、错题、收藏都保存在本机，回来接着学。</span></div><button id="continueBtn" class="primary big-btn" data-go="labs" type="button">继续学习 →</button></div>
 
 <section aria-label="三档入口"><h2 class="sec-title">你现在在哪一档？</h2>
 <div class="level-cards">
-<button class="level-card lc-begin" data-go="beginner" type="button"><span class="lc-tag">第一档</span><strong>🌱 初学者</strong><span>刚接触微积分：先看懂极限、导数、积分到底在说什么，拖动滑杆亲手感受，再做例题。</span><em>概念互动 → 例题 → 小练习</em></button>
-<button class="level-card lc-mid" data-go="formulas" data-level-link="进阶" type="button"><span class="lc-tag">第二档</span><strong>🎓 本科进阶</strong><span>正在上高数/微积分课：查公式、贴题解答、步骤训练、错题本，期末复习一条龙。</span><em>公式库 → 解题 → 错题复习</em></button>
-<button class="level-card lc-pro" data-go="formulas" data-level-link="专业" type="button"><span class="lc-tag">第三档</span><strong>∑ 数学专业</strong><span>数学分析方向：ε-δ、级数判敛、多元积分、微分方程，公式标注严格条件。</span><em>专业公式 → 图像验证 → 练习</em></button>
+<button class="level-card lc-begin" data-go="beginner" type="button"><span class="lc-tag">第一档</span><strong>🌱 初学者</strong><span>刚接触微积分：先看懂极限、导数、积分到底在说什么，拖动滑杆亲手感受，再做例题。</span><em>概念互动 → 例题 → 小练习</em><span class="enter">进入初学者路线 →</span></button>
+<button class="level-card lc-mid" data-go="formulas" data-level-link="进阶" type="button"><span class="lc-tag">第二档</span><strong>🎓 本科进阶</strong><span>正在上高数/微积分课：查公式、贴题解答、步骤训练、错题本，期末复习一条龙。</span><em>公式库 → 解题 → 错题复习</em><span class="enter">进入本科进阶 →</span></button>
+<button class="level-card lc-pro" data-go="formulas" data-level-link="专业" type="button"><span class="lc-tag">第三档</span><strong>∑ 数学专业</strong><span>数学分析方向：ε-δ、级数判敛、多元积分、微分方程，公式标注严格条件。</span><em>专业公式 → 图像验证 → 练习</em><span class="enter">进入数学专业 →</span></button>
 </div></section>
 
 <section aria-label="功能宫格"><h2 class="sec-title">功能板块 · 点进去用</h2>
 <div class="func-grid">
-<button class="func-card" data-go="beginner" type="button"><b>🌱</b><strong>概念互动</strong><span>切线斜率、黎曼和滑杆演示</span></button>
+<button class="func-card" data-go="labs" type="button"><b>🧪</b><strong>概念实验室</strong><span>8 个可拖动实验：ε-δ、割线、泰勒、梯度…</span></button>
+<button class="func-card" data-go="exam" type="button"><b>📝</b><strong>期末组卷</strong><span>按层级组卷、限时、判分、错题回流</span></button>
 <button class="func-card" data-go="solve" type="button"><b>✎</b><strong>贴题解答</strong><span>粘贴题目或截图，AI 分步讲</span></button>
 <button class="func-card" data-go="formulas" type="button"><b>ƒ</b><strong>公式库</strong><span>60+ 公式卡，搜索收藏复制</span></button>
 <button class="func-card" data-go="graph" type="button"><b>📈</b><strong>函数图像</strong><span>输入表达式画图，看导数</span></button>
@@ -79,6 +82,22 @@
 <button class="chip" data-go="practice" type="button">练习闯关</button>
 <button class="chip" data-go="solve" type="button">贴一道题试试</button></div></section>
 </div>
+
+
+<!-- ============ 概念实验室 ============ -->
+<div class="view" data-view="labs">
+<button class="back-btn" data-go="home" type="button">← 回欢迎页</button>
+<div class="room-head"><div><h2>🧪 概念实验室</h2><p class="hint">先拖一拖，再看公式。8 个实验覆盖极限、导数、积分、级数与多元。</p></div><div class="room-actions"><button class="chip share-btn" type="button">分享本页</button><button class="chip" data-go="practice" type="button">去练习 →</button></div></div>
+<div class="lab-grid">
+<section class="lab-card"><h3>1 · ε-δ 极限挑战</h3><p>给定误差 ε，找到 δ，让 x 足够靠近 2 时 f(x) 足够靠近 4。</p><canvas id="labEpsCanvas" width="900" height="460"></canvas><div class="lab-control"><label>ε = <b id="labEpsVal">0.50</b></label><input id="labEps" type="range" min="0.05" max="1.5" step="0.05" value="0.5"></div><p id="labEpsOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>2 · 割线变切线</h3><p>两点越来越近，割线斜率变成导数。</p><canvas id="labSecCanvas" width="900" height="460"></canvas><div class="lab-control"><label>h = <b id="labSecVal">1.00</b></label><input id="labSecH" type="range" min="0.05" max="2" step="0.05" value="1"></div><p id="labSecOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>3 · 原函数与导函数联动</h3><p>拖动 x₀，同时看函数值与变化率。</p><canvas id="labDerivCanvas" width="900" height="460"></canvas><div class="lab-control"><label>x₀ = <b id="labDerivVal">0.8</b></label><input id="labDerivX" type="range" min="-3.5" max="3.5" step="0.1" value="0.8"></div><p id="labDerivOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>4 · 黎曼和与定积分</h3><p>矩形越多，面积近似越准。</p><canvas id="labRieCanvas" width="900" height="460"></canvas><div class="lab-control"><label>n = <b id="labRieVal">8</b></label><input id="labRieN" type="range" min="1" max="60" step="1" value="8"></div><p id="labRieOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>5 · 微积分基本定理</h3><p>面积函数的导数，回到被积函数。</p><canvas id="labFtcCanvas" width="900" height="460"></canvas><div class="lab-control"><label>x = <b id="labFtcVal">1.50</b></label><input id="labFtcX" type="range" min="0.2" max="2.6" step="0.05" value="1.5"></div><p id="labFtcOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>6 · 泰勒多项式逼近</h3><p>阶数越高，多项式越贴近 eˣ。</p><canvas id="labTayCanvas" width="900" height="460"></canvas><div class="lab-control"><label>阶数 = <b id="labTayVal">3</b></label><input id="labTayN" type="range" min="0" max="10" step="1" value="3"></div><p id="labTayOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>7 · 级数部分和</h3><p>看部分和怎样稳定到收敛值。</p><canvas id="labSerCanvas" width="900" height="460"></canvas><div class="lab-control"><label>项数 n = <b id="labSerVal">6</b></label><input id="labSerN" type="range" min="0" max="30" step="1" value="6"></div><p id="labSerOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>8 · 梯度与等高线</h3><p>梯度垂直于等高线，指向上升最快方向。</p><canvas id="labGradCanvas" width="900" height="460"></canvas><div class="lab-control"><label>位置角 = <b id="labGradVal">0.80</b></label><input id="labGradT" type="range" min="0" max="6.28" step="0.05" value="0.8"></div><p id="labGradOut" class="lab-readout"></p></section>
+</div></div>
 
 <!-- ============ 解题 ============ -->
 <div class="view" data-view="solve">
@@ -145,6 +164,17 @@
 <div id="quizBox"></div></section>
 </div>
 
+
+<!-- ============ 期末组卷 ============ -->
+<div class="view" data-view="exam">
+<button class="back-btn" data-go="home" type="button">← 回欢迎页</button>
+<section class="panel"><div class="room-head"><div><h2>📝 期末组卷</h2><p class="hint">按层级随机组卷，限时作答，交卷判分并指出薄弱专题；错题一键回流错题本。</p></div><div class="room-actions"><button class="chip share-btn" type="button">分享本页</button></div></div>
+<div class="exam-controls"><label>层级<select id="examLevel"><option value="all">全部层级</option><option value="入门">🌱 入门</option><option value="进阶">🎓 本科进阶</option><option value="专业">∑ 数学专业</option></select></label>
+<label>题量<select id="examCount"><option value="6">6 题</option><option value="10" selected>10 题</option><option value="15">15 题</option><option value="20">20 题</option></select></label>
+<label>限时（分钟）<input id="examMinutes" type="number" value="20" min="1" max="120"></label>
+<button id="examStart" class="primary big-btn" type="button">生成试卷</button><button id="examGrade" class="chip big-btn" type="button">交卷判分</button><button id="examSaveWrong" class="chip big-btn" type="button">错题存入错题本</button><strong id="examTimer" class="lab-readout"></strong></div>
+<p id="examResult" class="exam-result"></p><div id="examBox"></div></section></div>
+
 <!-- ============ 错题 ============ -->
 <div class="view" data-view="mistakes">
 <button class="back-btn" data-go="home" type="button">← 回主页</button>
@@ -163,7 +193,7 @@
 </main>
 
 <nav class="bottom-nav" aria-label="底部导航">
-<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">入门</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="graph" type="button">图像</button><button data-go="practice" type="button">练习</button><button data-go="mistakes" type="button">错题</button>
+<button data-go="home" type="button">主页</button><button data-go="beginner" type="button">入门</button><button data-go="solve" type="button">解题</button><button data-go="formulas" type="button">公式</button><button data-go="labs" type="button">实验室</button><button data-go="practice" type="button">练习</button><button data-go="exam" type="button">组卷</button><button data-go="mistakes" type="button">错题</button>
 </nav>
 
 <script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script>
@@ -171,4 +201,5 @@
 <script src="assets/app.js?v=20260915d"></script>
 <script src="assets/enhance.js?v=20261217c"></script>
 <script src="assets/portal.js?v=20261217c"></script>
+<script src="assets/integrated.js?v=20261217d"></script>
 </body></html>
