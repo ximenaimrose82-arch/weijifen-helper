@@ -7,7 +7,7 @@ function load(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify
 function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
 
 /* ---------- 视图路由：主页面点板块进子界面 ---------- */
-var VIEWS=["home","beginner","solve","formulas","graph","steps","calc","practice","mistakes","history"];
+var VIEWS=["home","beginner","labs","solve","formulas","graph","steps","calc","practice","exam","mistakes","history"];
 function go(view){
   if(VIEWS.indexOf(view)<0)view="home";
   $$(".view").forEach(function(v){v.classList.toggle("active",v.dataset.view===view)});

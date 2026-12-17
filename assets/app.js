@@ -433,7 +433,7 @@ $('#copy').addEventListener('click', async () => {
 $('#clear').addEventListener('click', () => { outSec.classList.add('hidden'); outBody.innerHTML = ''; });
 
 /* ---------- 初始化 ---------- */
-document.querySelector('.sub').textContent = (window.TOC_EDITION || "Thomas' Calculus 14e") + ' · 中文分步讲解';
+var _sub=document.querySelector('.sub'); if(_sub)_sub.textContent=(window.TOC_EDITION||'通用微积分')+' · 中文分步讲解';
 fillChapters();
 renderHistory();
 $('#examples').innerHTML = EXAMPLES.map((e, i) => `<button class="chip" data-i="${i}">${e.label}</button>`).join('');
