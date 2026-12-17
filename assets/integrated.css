@@ -82,3 +82,57 @@
 .bottom-nav button{white-space:nowrap;font-size:13px;padding:0 2px}
 .hero-stats strong{white-space:nowrap}
 @media(max-width:760px){.hero-stats strong{font-size:17px}}
+
+
+/* ===== 2026-12-17f 全站按钮统一规格 =====
+   普通按钮一律：高 52px / 圆角 14px / 字号 15px / 同内边距；
+   导航键等宽，组卷三键等宽，卡片类入口同高。 */
+:root{--btn-h:52px;--btn-r:14px;--btn-font:15px}
+button{font-family:inherit;box-sizing:border-box}
+.primary,.chip,.big-btn,.back-btn,.share-btn,.level-btn,.cat-btn,.preset,.calc-preset,
+.fcard .acts button,.mistake-list button,.room-actions .chip,#themeBtn{
+  min-height:var(--btn-h);height:var(--btn-h);padding:0 18px;border-radius:var(--btn-r);
+  font-size:var(--btn-font);line-height:1;display:inline-flex;align-items:center;justify-content:center;
+  white-space:nowrap;cursor:pointer}
+.chip,.back-btn,.level-btn,.cat-btn,.preset,.calc-preset{min-width:132px}
+#themeBtn{min-width:96px;width:96px;flex:none}
+.upload-chip{min-height:var(--btn-h);height:var(--btn-h);padding:0 18px;border-radius:var(--btn-r);font-size:var(--btn-font);display:inline-flex;align-items:center;justify-content:center;min-width:132px}
+a.chip{min-height:var(--btn-h);height:var(--btn-h);padding:0 18px;border-radius:var(--btn-r);font-size:var(--btn-font);min-width:132px;justify-content:center}
+/* 顶部导航：9 个键完全等宽等高，“期末组卷”不再比别人宽/窄 */
+.nav{display:grid;grid-template-columns:repeat(9,70px);gap:4px}
+.nav button{width:70px;min-width:70px;height:var(--btn-h);min-height:var(--btn-h);padding:0;border-radius:var(--btn-r);font-size:14px;text-align:center;white-space:nowrap}
+/* 底部导航：等分等高 */
+.bottom-nav button{flex:1 1 0;width:0;height:var(--btn-h);min-height:var(--btn-h);padding:0;border-radius:0;font-size:13px}
+/* 英雄区两键、继续学习、搜索键与全站同高同圆角 */
+.hero-actions .big-btn,.continue-card .big-btn,.global-search .primary,.daily .row .chip{height:var(--btn-h);min-height:var(--btn-h);border-radius:var(--btn-r);font-size:var(--btn-font)}
+/* 期末组卷：三组控件与三个按钮全部等宽等高对齐 */
+.exam-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+.exam-controls label{display:grid;gap:6px}
+.exam-controls select,.exam-controls input{width:100%;height:var(--btn-h);min-height:var(--btn-h);padding:0 14px;border-radius:var(--btn-r);font-size:15px}
+.exam-controls .big-btn{width:100%;height:var(--btn-h);min-height:var(--btn-h);padding:0 12px;border-radius:var(--btn-r);font-size:var(--btn-font)}
+#examTimer{grid-column:1/-1;min-height:28px}
+/* 选项类按钮：同高同圆角同字号，文字长时允许换行增高 */
+.quiz-opt,.exam-opt{min-height:var(--btn-h);height:auto;padding:12px 16px;border-radius:var(--btn-r);font-size:var(--btn-font);line-height:1.5}
+.fcard .acts button{flex:1 1 0;width:0;min-width:0;padding:0 8px}
+/* 卡片类入口：同类同高 */
+.func-card{height:148px;min-height:148px;border-radius:16px}
+.level-card{height:100%;min-height:230px;border-radius:18px}
+@media(max-width:760px){
+  .exam-controls{grid-template-columns:1fr}
+  .chip,.back-btn,.level-btn,.cat-btn,.preset,.calc-preset{min-width:118px}
+  .func-card{height:148px;min-height:148px}
+}
+/* 修正旧规则优先级与移动端导航 */
+.welcome .global-search .primary,.welcome .hero-actions .big-btn{border-radius:var(--btn-r)}
+.hero-actions .big-btn{min-width:0;width:100%}
+@media(max-width:760px){
+  .nav{display:none}
+  .top-in{flex-wrap:nowrap}
+  .hero-actions .big-btn{font-size:14px;padding:0 6px}
+  .global-search{grid-template-columns:minmax(0,1fr) 96px}
+  .global-search input{min-width:0}
+}
+
+.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.welcome .global-search .primary{font-size:var(--btn-font)}

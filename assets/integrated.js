@@ -18,21 +18,32 @@ function dot(p,x,y,c){p.ctx.fillStyle=c;p.ctx.beginPath();p.ctx.arc(p.X(x),p.Y(y
 function val(id){return parseFloat(document.getElementById(id).value)}
 function setText(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 
-function drawEps(){var eps=val("labEps");setText("labEpsVal",eps.toFixed(2));var p=setup("labEpsCanvas",0.4,3.6,-0.6,7);if(!p)return;var L=4,delta=Math.min(1,eps/5),ctx=p.ctx;
-/* 横带: L±eps(金), 竖带: 2±delta(蓝), 交集加深, 边界虚线+标签, 动点随eps沿曲线移动 */
-ctx.fillStyle="rgba(240,192,120,.28)";ctx.fillRect(0,p.Y(L+eps),p.W,p.Y(L-eps)-p.Y(L+eps));
-ctx.fillStyle="rgba(91,141,239,.30)";ctx.fillRect(p.X(2-delta),0,p.X(2+delta)-p.X(2-delta),p.H);
-ctx.fillStyle="rgba(126,226,168,.35)";ctx.fillRect(p.X(2-delta),p.Y(L+eps),p.X(2+delta)-p.X(2-delta),p.Y(L-eps)-p.Y(L+eps));
-ctx.strokeStyle="#f0c978";ctx.lineWidth=2;ctx.setLineDash([8,6]);
+function drawEps(){var eps=val("labEps"),xt=val("labEpsX");setText("labEpsVal",eps.toFixed(2));setText("labEpsXVal",xt.toFixed(2));var p=setup("labEpsCanvas",0.4,3.6,-0.6,7);if(!p)return;var L=4,delta=Math.min(1,eps/5),ctx=p.ctx,yt=xt*xt,dx=Math.abs(xt-2),dy=Math.abs(yt-L),insideX=dx<delta,insideY=dy<eps,ok=insideX&&insideY;
+/* 金色横带 = f(x) 允许范围；蓝色竖带 = x 允许范围；绿色粗曲线段证明蓝带内每一点都进金带 */
+ctx.fillStyle="rgba(240,192,120,.30)";ctx.fillRect(0,p.Y(L+eps),p.W,p.Y(L-eps)-p.Y(L+eps));
+ctx.fillStyle="rgba(91,141,239,.32)";ctx.fillRect(p.X(2-delta),0,p.X(2+delta)-p.X(2-delta),p.H);
+ctx.fillStyle="rgba(126,226,168,.38)";ctx.fillRect(p.X(2-delta),p.Y(L+eps),p.X(2+delta)-p.X(2-delta),p.Y(L-eps)-p.Y(L+eps));
+ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.strokeStyle="#f0c978";
 [L+eps,L-eps].forEach(function(y){ctx.beginPath();ctx.moveTo(0,p.Y(y));ctx.lineTo(p.W,p.Y(y));ctx.stroke()});
 ctx.strokeStyle="#5b8def";
 [2-delta,2+delta].forEach(function(x){ctx.beginPath();ctx.moveTo(p.X(x),0);ctx.lineTo(p.X(x),p.H);ctx.stroke()});
 ctx.setLineDash([]);
 curve(p,function(x){return x*x},0.4,3.6,"#f0a04e",4);
-var xt=2+delta*0.92;dot(p,xt,xt*xt,"#7ee2a8");dot(p,2-delta*0.92,(2-delta*0.92)*(2-delta*0.92),"#7ee2a8");dot(p,2,4,"#ffffff");
-ctx.font="bold 26px sans-serif";ctx.fillStyle="#f0c978";ctx.fillText("L+ε",14,p.Y(L+eps)-8);ctx.fillText("L−ε",14,p.Y(L-eps)+30);
+curve(p,function(x){return x*x},2-delta,2+delta,"#7ee2a8",9);
+/* 测试点投影：竖虚线落到 x，横虚线落到 f(x)，让“点到没到带里”一眼可见 */
+ctx.strokeStyle=ok?"#7ee2a8":"#ff7b72";ctx.lineWidth=3;ctx.setLineDash([7,6]);
+ctx.beginPath();ctx.moveTo(p.X(xt),p.Y(0));ctx.lineTo(p.X(xt),p.Y(yt));ctx.lineTo(p.X(0.4),p.Y(yt));ctx.stroke();ctx.setLineDash([]);
+/* 目标点 (2,4)：白芯金圈 */
+ctx.fillStyle="#fff";ctx.strokeStyle="#f0c978";ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.X(2),p.Y(4),10,0,7);ctx.fill();ctx.stroke();
+/* 测试点：带内绿、带外红，白边放大 */
+ctx.fillStyle=ok?"#35d07f":"#ff5147";ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.X(xt),p.Y(yt),13,0,7);ctx.fill();ctx.stroke();
+ctx.font="bold 25px sans-serif";ctx.fillStyle="#f0c978";ctx.fillText("金带：4−ε < f(x) < 4+ε",14,34);
+ctx.fillStyle="#9db9f5";ctx.fillText("蓝带：2−δ < x < 2+δ",14,68);
+ctx.fillStyle="#fff";ctx.fillText("目标 (2,4)",p.X(2)-150,p.Y(4)+38);
+ctx.fillStyle=ok?"#7ee2a8":"#ff9d97";ctx.fillText((ok?"✓ 测试点已进金带":"✗ 测试点还没进金带")+" ("+xt.toFixed(2)+", "+yt.toFixed(2)+")",Math.min(p.X(xt)+20,p.W-370),Math.max(96,p.Y(yt)-26));
+ctx.fillStyle="#f0c978";ctx.fillText("L+ε",14,p.Y(L+eps)-8);ctx.fillText("L−ε",14,p.Y(L-eps)+30);
 ctx.fillStyle="#9db9f5";ctx.fillText("2−δ",p.X(2-delta)-58,p.H-14);ctx.fillText("2+δ",p.X(2+delta)+10,p.H-14);
-setText("labEpsOut","拖动滑杆看金带(ε)与蓝带(δ)一起收窄：f(x)=x²，x→2，L=4。ε="+eps.toFixed(2)+" 时取 δ=min(1, ε/5)="+delta.toFixed(3)+"，只要 0<|x−2|<δ，就保证 |x²−4|<ε。绿点是带内最远的测试点，始终落在金带里。")}
+setText("labEpsOut",(ok?"✓ 现在成立：":"✗ 现在还不成立：")+"ε="+eps.toFixed(2)+"，取 δ=min(1, ε/5)="+delta.toFixed(3)+"。测试点 x="+xt.toFixed(2)+"，|x−2|="+dx.toFixed(3)+(insideX?" < δ（已进蓝带）":" ≥ δ（还没进蓝带）")+"；f(x)=x²="+yt.toFixed(3)+"，|f(x)−4|="+dy.toFixed(3)+(insideY?" < ε（已进金带）。":" ≥ ε（还没进金带）。")+(ok?"这正是 ε-δ 的意思：x 够靠近 2，就保证 f(x) 够靠近 4。":"把 x 往 2 拖进蓝带，曲线上的点就会进入金带。"))}
 function drawSecant(){var h=val("labSecH");setText("labSecVal",h.toFixed(2));var p=setup("labSecCanvas",-1,4,-1,10);if(!p)return;curve(p,function(x){return x*x},-1,4,"#f0a04e");var x0=1,x1=1+h,m=(x1*x1-1)/h;p.ctx.strokeStyle="#5b8def";p.ctx.lineWidth=3;p.ctx.beginPath();p.ctx.moveTo(p.X(-0.5),p.Y(1+m*(-1.5)));p.ctx.lineTo(p.X(3.5),p.Y(1+m*2.5));p.ctx.stroke();dot(p,1,1,"#f0c978");dot(p,x1,x1*x1,"#7ee2a8");setText("labSecOut","割线斜率 = "+m.toFixed(3)+"；h→0 时趋向切线斜率 f′(1)=2。差商越接近，导数越清楚。")}
 function drawDeriv(){var x0=val("labDerivX");setText("labDerivVal",x0.toFixed(1));var p=setup("labDerivCanvas",-4,4,-3,3);if(!p)return;curve(p,Math.sin,-4,4,"#f0a04e");curve(p,Math.cos,-4,4,"#5b8def");dot(p,x0,Math.sin(x0),"#f0a04e");dot(p,x0,Math.cos(x0),"#5b8def");setText("labDerivOut","橙：f(x)=sin x；蓝：f′(x)=cos x。x₀="+x0.toFixed(1)+" 时 f="+Math.sin(x0).toFixed(3)+"，f′="+Math.cos(x0).toFixed(3)+"。导数为正处原函数上升，为负处下降。")}
 function drawRiemannLab(){var n=Math.round(val("labRieN"));setText("labRieVal",n);var p=setup("labRieCanvas",-0.1,1.2,-0.1,1.2);if(!p)return;var dx=1/n,sum=0;p.ctx.fillStyle="rgba(91,141,239,.45)";p.ctx.strokeStyle="#5b8def";for(var i=0;i<n;i++){var x=i*dx,h=(x+dx)*(x+dx);sum+=h*dx;p.ctx.fillRect(p.X(x),p.Y(h),p.X(x+dx)-p.X(x),p.Y(0)-p.Y(h));p.ctx.strokeRect(p.X(x),p.Y(h),p.X(x+dx)-p.X(x),p.Y(0)-p.Y(h))}curve(p,function(x){return x*x},0,1,"#f0a04e");setText("labRieOut","n="+n+"，右端点黎曼和="+sum.toFixed(4)+"，真值 1/3≈0.3333，误差="+Math.abs(sum-1/3).toFixed(4)+"。")}
@@ -43,6 +54,8 @@ function drawGradient(){var t=val("labGradT");setText("labGradVal",t.toFixed(2))
 var LAB_DRAW=[drawEps,drawSecant,drawDeriv,drawRiemannLab,drawFtc,drawTaylor,drawSeries,drawGradient];
 function drawAllLabs(){LAB_DRAW.forEach(function(f){try{f()}catch(e){}})}
 ["labEps","labSecH","labDerivX","labRieN","labFtcX","labTayN","labSerN","labGradT"].forEach(function(id,i){var e=document.getElementById(id);if(e){e.addEventListener("input",LAB_DRAW[i]);e.addEventListener("change",LAB_DRAW[i])}});
+
+var epsX=document.getElementById("labEpsX");if(epsX){epsX.addEventListener("input",drawEps);epsX.addEventListener("change",drawEps)}
 
 /* 期末组卷 */
 var BANK=[

@@ -4,9 +4,9 @@
 <title>微积分助手 · 从入门到数学分析</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261217e">
-<link rel="stylesheet" href="assets/portal.css?v=20261217e">
-<link rel="stylesheet" href="assets/integrated.css?v=20261217e"></head>
+<link rel="stylesheet" href="assets/style.css?v=20261217f">
+<link rel="stylesheet" href="assets/portal.css?v=20261217f">
+<link rel="stylesheet" href="assets/integrated.css?v=20261217f"></head>
 <body>
 <header class="top"><div class="wrap top-in">
 <button class="brand" data-go="home" type="button" aria-label="回到主页"><span class="brand-mark">∫</span><span><strong>微积分助手</strong><small>从入门到数学分析 · 不绑定教材</small></span></button>
@@ -89,7 +89,7 @@
 <button class="back-btn" data-go="home" type="button">← 回欢迎页</button>
 <div class="room-head"><div><h2>🧪 概念实验室</h2><p class="hint">先拖一拖，再看公式。8 个实验覆盖极限、导数、积分、级数与多元。</p></div><div class="room-actions"><button class="chip share-btn" type="button">分享本页</button><button class="chip" data-go="practice" type="button">去练习 →</button></div></div>
 <div class="lab-grid">
-<section class="lab-card"><h3>1 · ε-δ 极限挑战</h3><p>给定误差 ε，找到 δ，让 x 足够靠近 2 时 f(x) 足够靠近 4。</p><canvas id="labEpsCanvas" width="900" height="460"></canvas><div class="lab-control"><label>ε = <b id="labEpsVal">0.50</b></label><input id="labEps" type="range" min="0.05" max="1.5" step="0.05" value="0.5"></div><p id="labEpsOut" class="lab-readout"></p></section>
+<section class="lab-card"><h3>1 · ε-δ 极限挑战</h3><p><strong>要表达的是：</strong>先规定 f(x) 离 4 最多能差 ε（金色横带），再找一个 δ（蓝色竖带）；只要测试点 x 落进蓝带，它在曲线上的点就一定落进金带。</p><canvas id="labEpsCanvas" width="900" height="460"></canvas><div class="lab-control"><label>① 误差 ε = <b id="labEpsVal">0.50</b></label><input id="labEps" type="range" min="0.05" max="1.5" step="0.05" value="0.5"></div><div class="lab-control"><label>② 拖测试点 x = <b id="labEpsXVal">2.06</b></label><input id="labEpsX" type="range" min="1.2" max="2.8" step="0.01" value="2.06"></div><p id="labEpsOut" class="lab-readout"></p></section>
 <section class="lab-card"><h3>2 · 割线变切线</h3><p>两点越来越近，割线斜率变成导数。</p><canvas id="labSecCanvas" width="900" height="460"></canvas><div class="lab-control"><label>h = <b id="labSecVal">1.00</b></label><input id="labSecH" type="range" min="0.05" max="2" step="0.05" value="1"></div><p id="labSecOut" class="lab-readout"></p></section>
 <section class="lab-card"><h3>3 · 原函数与导函数联动</h3><p>拖动 x₀，同时看函数值与变化率。</p><canvas id="labDerivCanvas" width="900" height="460"></canvas><div class="lab-control"><label>x₀ = <b id="labDerivVal">0.8</b></label><input id="labDerivX" type="range" min="-3.5" max="3.5" step="0.1" value="0.8"></div><p id="labDerivOut" class="lab-readout"></p></section>
 <section class="lab-card"><h3>4 · 黎曼和与定积分</h3><p>矩形越多，面积近似越准。</p><canvas id="labRieCanvas" width="900" height="460"></canvas><div class="lab-control"><label>n = <b id="labRieVal">8</b></label><input id="labRieN" type="range" min="1" max="60" step="1" value="8"></div><p id="labRieOut" class="lab-readout"></p></section>
@@ -198,8 +198,8 @@
 
 <script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script>
 <script src="data/toc.js"></script>
-<script src="assets/app.js?v=20261217e"></script>
-<script src="assets/enhance.js?v=20261217e"></script>
-<script src="assets/portal.js?v=20261217e"></script>
-<script src="assets/integrated.js?v=20261217e"></script>
+<script src="assets/app.js?v=20261217f"></script>
+<script src="assets/enhance.js?v=20261217f"></script>
+<script src="assets/portal.js?v=20261217f"></script>
+<script src="assets/integrated.js?v=20261217f"></script>
 </body></html>
