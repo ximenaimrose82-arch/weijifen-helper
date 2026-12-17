@@ -1,6 +1,7 @@
 /* 微积分助手 · 前端逻辑
    后端地址：本地开发用 127.0.0.1；上线后改成腾讯云 SCF 的函数地址（key 只在服务端） */
-window.API_URL = "https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/solve";
+const AI_CONFIG = window.AI_CONFIG || {};
+window.API_URL = AI_CONFIG.endpoint || "https://1476579079-5l61jgolbz.ap-guangzhou.tencentscf.com/solve";
 
 const $ = (s) => document.querySelector(s);
 const chSel = $('#chSel'), secSel = $('#secSel'), qEl = $('#q'), goBtn = $('#go'),
@@ -300,7 +301,7 @@ async function solve() {
       const r = await fetch(window.API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, section: secNo(), page: secPage() })
+        body: JSON.stringify({ question: text, section: secNo(), page: secPage(), provider: AI_CONFIG.provider || '', model: AI_CONFIG.model || '' })
       });
       const d = await r.json().catch(() => ({ ok: false, error: '返回内容不是合法 JSON' }));
       if (!d.ok) throw new Error(d.error || ('HTTP ' + r.status));
@@ -335,7 +336,7 @@ async function recognizeImage() {
     const r = await fetch(window.API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: pendingImage, mode: 'extract', section: secNo(), page: secPage() })
+      body: JSON.stringify({ image: pendingImage, mode: 'extract', section: secNo(), page: secPage(), provider: AI_CONFIG.provider || '', model: AI_CONFIG.visionModel || AI_CONFIG.model || '' })
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) throw new Error(d.error || ('HTTP ' + r.status));
@@ -415,9 +416,15 @@ secSel.addEventListener('change', updateHint);
 goBtn.addEventListener('click', solve);
 $('#cleanText').addEventListener('click', () => { qEl.value = cleanBookText(qEl.value); qEl.focus(); });
 imageInput.addEventListener('change', () => setImage(imageInput.files && imageInput.files[0]));
+const cameraInput = $('#cameraInput');
+if (cameraInput) cameraInput.addEventListener('change', () => setImage(cameraInput.files && cameraInput.files[0]));
+const aiStatus = $('#aiStatus');
+if (aiStatus) aiStatus.textContent = AI_CONFIG.endpoint
+  ? 'AI 服务已接入服务端代理，可拍照识题后分步解答。'
+  : '拍照识题已可用（现有云函数）；DeepSeek 接入位已预留，key 后续放服务端。';
 $('#recognize').addEventListener('click', recognizeImage);
 $('#removeImage').addEventListener('click', () => {
-  pendingImage = ''; imageInput.value = ''; imagePreview.src = ''; imageName.textContent = '';
+  pendingImage = ''; imageInput.value = ''; if (cameraInput) cameraInput.value = ''; imagePreview.src = ''; imageName.textContent = '';
   imagePreviewWrap.classList.add('hidden'); imageStatus.textContent = '';
 });
 qEl.addEventListener('paste', (e) => {

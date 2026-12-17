@@ -4,10 +4,10 @@
 <title>微积分助手 · 从入门到数学分析</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261217g">
-<link rel="stylesheet" href="assets/portal.css?v=20261217g">
-<link rel="stylesheet" href="assets/integrated.css?v=20261217g">
-<link rel="stylesheet" href="assets/welcome.css?v=20261217g"></head>
+<link rel="stylesheet" href="assets/style.css?v=20261217h">
+<link rel="stylesheet" href="assets/portal.css?v=20261217h">
+<link rel="stylesheet" href="assets/integrated.css?v=20261217h">
+<link rel="stylesheet" href="assets/welcome.css?v=20261217h"></head>
 <body>
 
 <main class="wrap">
@@ -22,7 +22,7 @@
     <div class="gate-en rise r2">CALCULUS PLAYGROUND</div>
     <div class="gate-line rise r3"><span class="dia"></span></div>
     <div class="gate-sub rise r3">极限 <b>·</b> 导数 <b>·</b> 积分 <b>·</b> 级数 <b>·</b> 多元</div>
-    <div class="gate-motto rise r4">先动手拖一拖，再看公式为什么成立</div>
+    <div class="gate-motto rise r4">先看懂概念，再动手练题</div>
     <div class="gate-stats rise r4">
       <div class="gstat"><b id="formulaCount">61</b><span>公式卡</span></div>
       <div class="gstat"><b>8</b><span>交互实验室</span></div>
@@ -30,17 +30,14 @@
     </div>
     <div class="gate-cta rise r5">
       <button class="gate-btn primary" data-go="home" type="button">开始使用</button>
-      <button class="gate-btn ghost" data-go="solve" type="button">直接解题</button>
+      <button class="gate-btn ghost" data-go="solve" data-photo-link="1" type="button">📷 拍照解题</button>
     </div>
     <div class="gate-note rise r5">初学者 · 本科进阶 · 数学专业 —— 不绑定某一本教材</div>
-    <div class="gate-play rise r5"><span>试一试：拖动让割线变切线</span><input id="gateH" type="range" min="0.02" max="1.6" step="0.01" value="1.2" aria-label="割线两点距离 h"><b id="gateSlope">斜率 3.20</b></div>
   </div>
   <svg class="gate-scene" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,84 C240,84 360,20 560,34 C760,48 860,96 1080,78 C1240,66 1340,40 1440,52 L1440,120 L0,120 Z" fill="rgba(91,141,239,.16)"/>
     <path d="M0,96 C260,96 420,44 640,56 C860,68 980,104 1180,92 C1300,85 1380,70 1440,76 L1440,120 L0,120 Z" fill="rgba(212,169,78,.20)"/>
     <path d="M0,84 C240,84 360,20 560,34 C760,48 860,96 1080,78 C1240,66 1340,40 1440,52" fill="none" stroke="#f0c978" stroke-width="2.5"/>
-    <line id="gateTangent" x1="430" y1="102" x2="700" y2="6" stroke="#5b8def" stroke-width="2.5"/>
-    <circle id="gateDot" cx="565" cy="40" r="7" fill="#f0c978" stroke="#fff" stroke-width="2.5"/>
   </svg>
   <div class="gate-foot">拖动 · 探索 · 理解 —— 错题与进度只存在本机</div>
 </div>
@@ -51,18 +48,20 @@
 <div class="hub-head"><span class="hub-logo">∫</span><span class="hub-name">微积分助手</span><span class="hub-ver">从入门到数学分析</span><button id="themeBtn" class="chip theme-btn" type="button">◐ 主题</button></div>
 <div class="page">
 <div class="page-title">🧭 开始探索</div>
+<p class="explore-sub">先选你现在的目标，再点进对应模块。想立刻解一道题，直接拍照或贴题。</p>
 <div class="global-search"><input id="globalSearch" type="search" placeholder="搜公式：洛必达 / 泰勒 / 梯度 / 换元…" aria-label="全局搜索公式"><button id="globalSearchBtn" class="primary" type="button">搜索</button></div>
 <div class="continue-card"><div><strong id="continueTitle">继续上次：概念实验室</strong><span>进度、错题、收藏都保存在本机，回来接着学。</span></div><button id="continueBtn" class="primary big-btn" data-go="labs" type="button">继续学习 →</button></div>
 
-<div class="group-title">你现在在哪一档？</div>
+<button class="entry-card featured-photo" data-go="solve" data-photo-link="1" type="button"><span class="entry-ico">📷</span><span class="entry-text"><span class="entry-name">拍照识题 · AI 分步解答</span><span class="entry-desc">拍下题目或上传截图，先识别成文字，你确认后再分步解答</span></span><span class="entry-tag">最快入口</span><span class="entry-arrow">›</span></button>
+<div class="group-title">你现在在哪一档？<span>按基础选路线，不必从头刷</span></div>
 <button class="entry-card" data-go="beginner"  type="button"><span class="entry-ico">🌱</span><span class="entry-text"><span class="entry-name">初学者路线</span><span class="entry-desc">刚接触微积分：先看懂极限、导数、积分在说什么，拖滑杆亲手感受</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="formulas" data-level-link="进阶" type="button"><span class="entry-ico">🎓</span><span class="entry-text"><span class="entry-name">本科进阶</span><span class="entry-desc">正在上高数：进阶公式、贴题解答、步骤训练、期末复习一条龙</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="formulas" data-level-link="专业" type="button"><span class="entry-ico">∑</span><span class="entry-text"><span class="entry-name">数学专业</span><span class="entry-desc">数学分析：ε-δ、级数判敛、多元积分、微分方程，公式标注严格条件</span></span><span class="entry-arrow">›</span></button>
-<div class="group-title">学概念 · 先拖后懂</div>
+<div class="group-title">学概念 · 先拖后懂<span>理解为什么成立</span></div>
 <button class="entry-card" data-go="labs"  type="button"><span class="entry-ico">🧪</span><span class="entry-text"><span class="entry-name">概念实验室</span><span class="entry-desc">8 个可拖动实验：ε-δ、割线变切线、黎曼和、泰勒、梯度…</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="graph"  type="button"><span class="entry-ico">📈</span><span class="entry-text"><span class="entry-name">函数图像</span><span class="entry-desc">输入表达式立即画图，原函数与导数同图对照</span></span><span class="entry-arrow">›</span></button>
-<div class="group-title">做题 · 练到会</div>
-<button class="entry-card" data-go="solve"  type="button"><span class="entry-ico">✎</span><span class="entry-text"><span class="entry-name">贴题解答</span><span class="entry-desc">粘贴题目或截图，AI 分步讲清每一步为什么</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="steps"  type="button"><span class="entry-ico">🪜</span><span class="entry-text"><span class="entry-name">步骤训练</span><span class="entry-desc">先自己想下一步，再逐条揭晓：换元、分部、判敛</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="practice"  type="button"><span class="entry-ico">🏆</span><span class="entry-text"><span class="entry-name">练习闯关</span><span class="entry-desc">选择题点选项即时判分，讲清错在哪</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="exam"  type="button"><span class="entry-ico">📝</span><span class="entry-text"><span class="entry-name">期末组卷</span><span class="entry-desc">按层级随机组卷、限时作答、判分找薄弱专题</span></span><span class="entry-arrow">›</span></button>
-<div class="group-title">工具 · 查与算</div>
+<div class="group-title">做题 · 练到会<span>从看懂到自己会写</span></div>
+<button class="entry-card" data-go="solve"  type="button"><span class="entry-ico">✎</span><span class="entry-text"><span class="entry-name">贴题 / 拍照解答</span><span class="entry-desc">粘贴题目、拍照或上传截图，AI 分步讲清每一步为什么</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="steps"  type="button"><span class="entry-ico">🪜</span><span class="entry-text"><span class="entry-name">步骤训练</span><span class="entry-desc">先自己想下一步，再逐条揭晓：换元、分部、判敛</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="practice"  type="button"><span class="entry-ico">🏆</span><span class="entry-text"><span class="entry-name">练习闯关</span><span class="entry-desc">选择题点选项即时判分，讲清错在哪</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="exam"  type="button"><span class="entry-ico">📝</span><span class="entry-text"><span class="entry-name">期末组卷</span><span class="entry-desc">按层级随机组卷、限时作答、判分找薄弱专题</span></span><span class="entry-arrow">›</span></button>
+<div class="group-title">工具 · 查与算<span>随手查、随手验算</span></div>
 <button class="entry-card" data-go="formulas"  type="button"><span class="entry-ico">ƒ</span><span class="entry-text"><span class="entry-name">公式库</span><span class="entry-desc">61 张公式卡：搜索、收藏、复制 LaTeX，标注适用条件</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="calc"  type="button"><span class="entry-ico">🧮</span><span class="entry-text"><span class="entry-name">微积分计算器</span><span class="entry-desc">数值导数、定积分、二分法求根，验算答案</span></span><span class="entry-arrow">›</span></button>
-<div class="group-title">我的 · 回顾</div>
+<div class="group-title">我的 · 回顾<span>只存在本机</span></div>
 <button class="entry-card" data-go="mistakes"  type="button"><span class="entry-ico">📌</span><span class="entry-text"><span class="entry-name">错题本 · 复习</span><span class="entry-desc">记错因与正确做法，七日复习清单</span></span><span class="entry-arrow">›</span></button><button class="entry-card" data-go="history"  type="button"><span class="entry-ico">🕘</span><span class="entry-text"><span class="entry-name">历史记录</span><span class="entry-desc">解答过的题目都在这里，只存在本机</span></span><span class="entry-arrow">›</span></button>
 <section class="panel daily"><h2 class="sec-title">今日一题</h2><p id="dailyQ" class="daily-q"></p>
 <div class="row"><button id="dailyReveal" class="chip" type="button">看答案</button><button class="chip" data-go="practice" type="button">去练习闯关 →</button></div>
@@ -119,10 +118,18 @@
 <div class="view" data-view="solve">
 <button class="back-btn" data-go="home" type="button">← 返回探索</button>
 <div id="banner" class="banner">解答由 AI 生成，可能有错，请核对定义域、适用条件与最终回代。章节选择只是可选参考，不选也能直接贴题。</div>
-<section class="input-card"><h2 class="sec-title">贴题解答</h2>
+<section class="input-card"><h2 class="sec-title">贴题 / 拍照解答</h2>
+<div class="photo-panel" id="photoPanel">
+  <div class="photo-copy"><strong>📷 拍照识题</strong><span>拍清整道题（公式和条件别裁掉），识别后先核对文字，再开始解答。</span><span class="ai-status" id="aiStatus">AI 服务状态检查中…</span></div>
+  <div class="photo-actions">
+    <label class="photo-btn primary-photo" for="cameraInput">打开相机拍照</label>
+    <label class="photo-btn" for="imageInput">从相册选图</label>
+  </div>
+  <input id="cameraInput" type="file" accept="image/png,image/jpeg,image/webp" capture="environment" hidden>
+</div>
 <div class="sel-row"><select id="chSel" aria-label="选择参考章"></select><select id="secSel" aria-label="选择参考节" disabled></select></div>
 <textarea id="q" placeholder="把题目粘贴到这里；也可以粘贴截图或上传图片。例：求 ∫ x·e^x dx，并说明选 u 的理由"></textarea>
-<div class="input-tools"><label class="chip upload-chip" for="imageInput">📷 识别截图</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><span id="imageName" class="image-name"></span><button id="cleanText" class="chip" type="button">整理复制内容</button><button id="saveQuestion" class="chip" type="button">存入错题本</button></div>
+<div class="input-tools"><label class="chip upload-chip" for="imageInput">📷 再选一张图</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><span id="imageName" class="image-name"></span><button id="cleanText" class="chip" type="button">整理复制内容</button><button id="saveQuestion" class="chip" type="button">存入错题本</button></div>
 <div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="待识别的题目截图"><div class="row"><span class="image-status" id="imageStatus"></span><button id="recognize" class="chip">识别图片中的题目</button><button id="removeImage" class="chip">移除图片</button></div></div>
 <div class="hint" id="ctxHint">不选章节也可以，直接贴题就行。支持直接粘贴截图。</div>
 <div class="row between"><div class="chips" id="examples"></div><button id="go" class="primary">开始解答</button></div></section>
@@ -210,8 +217,9 @@
 
 <script src="vendor/katex/katex.min.js"></script><script src="vendor/katex/auto-render.min.js"></script><script src="vendor/marked.umd.js"></script>
 <script src="data/toc.js"></script>
-<script src="assets/app.js?v=20261217g"></script>
-<script src="assets/enhance.js?v=20261217g"></script>
-<script src="assets/portal.js?v=20261217g"></script>
-<script src="assets/integrated.js?v=20261217g"></script>
+<script src="assets/ai-config.js?v=20261217h"></script>
+<script src="assets/app.js?v=20261217h"></script>
+<script src="assets/enhance.js?v=20261217h"></script>
+<script src="assets/portal.js?v=20261217h"></script>
+<script src="assets/integrated.js?v=20261217h"></script>
 </body></html>

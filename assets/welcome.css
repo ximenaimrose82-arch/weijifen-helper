@@ -103,20 +103,45 @@ body{padding-bottom:0!important}
 @media(min-width:900px){.concept-cards{grid-template-columns:repeat(3,1fr)}}
 .panel,.input-card,.out-card{border-radius:18px}
 input,select,textarea{font-size:16px}         /* 防 iOS 聚焦缩放 */
-.gate-play{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;display:flex;align-items:center;gap:14px;
-  padding:8px 20px;border-radius:999px;background:rgba(13,23,48,.62);border:1px solid rgba(240,192,120,.45);
-  backdrop-filter:blur(6px);font-size:14px;color:#c6d2ea;white-space:nowrap;z-index:2}
-.gate-play input[type=range]{width:200px;height:44px;accent-color:#f0c978;cursor:pointer}
-.gate-play b{color:#f0c978;min-width:118px;text-align:left}
-@media(max-width:640px){.gate-play{bottom:158px;padding:6px 14px;gap:9px;font-size:13px;max-width:94vw}
-  .gate-play input[type=range]{width:118px}.gate-play b{min-width:96px}}
-/* 修正微实验定位（rise 动画 transform 覆盖 translateX）与手机欢迎页重叠 */
-.gate-play{left:0;right:0;margin:0 auto;width:fit-content;transform:none}
 @media(max-width:640px){
   .gate-cta{flex-wrap:nowrap;width:100%}
   .gate-btn{flex:1;min-width:0;padding:0 10px}
-  .gate-play{position:static;margin-top:16px}
   .gate-center{padding-bottom:128px;justify-content:flex-start;padding-top:2vh}
   .gate-badge{margin-bottom:12px}
   .gate-stats{margin:16px 0 20px}
+}
+
+/* ===== 2026-12-17h：欢迎页去底部数值 / 探索页层级 / 拍照识题入口 ===== */
+.gate-center{padding-bottom:118px}
+@media(max-width:640px){.gate-center{padding-bottom:118px;justify-content:center;padding-top:0}}
+.explore-sub{margin:-6px 2px 16px;color:var(--ink-light);font-size:15px;line-height:1.7}
+.group-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.group-title span{font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink-light)}
+.entry-card{position:relative}
+.entry-tag{flex:none;font-size:12px;font-weight:700;letter-spacing:1px;color:#1a1405;
+  background:linear-gradient(135deg,#f0c978,#c9963c);border-radius:999px;padding:6px 10px}
+.featured-photo{height:104px;border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(212,169,78,.20),var(--card) 58%)}
+.featured-photo .entry-ico{background:linear-gradient(135deg,#f0c978,#c9963c);color:#1a1405;border:none}
+.featured-photo .entry-name{font-size:21px}
+.photo-panel{display:flex;gap:18px;align-items:center;justify-content:space-between;
+  border:1.5px dashed var(--gold);border-radius:18px;padding:18px;margin:0 0 16px;
+  background:linear-gradient(135deg,rgba(212,169,78,.14),transparent 62%)}
+.photo-panel.flash{box-shadow:0 0 0 4px rgba(240,201,120,.35)}
+.photo-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.photo-copy strong{font-size:20px;letter-spacing:1px}
+.photo-copy span{color:var(--ink-light);font-size:14px;line-height:1.6}
+.photo-copy .ai-status{font-size:13px;color:var(--gold2)}
+.photo-actions{display:flex;gap:10px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.photo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+  padding:0 20px;border-radius:14px;border:1.5px solid var(--gold);color:var(--gold2);
+  font-size:16px;font-weight:700;cursor:pointer;background:var(--card);text-align:center}
+.photo-btn.primary-photo{background:linear-gradient(135deg,#f0c978,#c9963c);color:#1a1405;border:none}
+@media(max-width:640px){
+  .featured-photo{height:112px}
+  .featured-photo .entry-name{font-size:19px}
+  .entry-tag{display:none}
+  .photo-panel{flex-direction:column;align-items:stretch}
+  .photo-actions{display:grid;grid-template-columns:1fr 1fr}
+  .photo-btn{padding:0 10px;font-size:15px}
 }
